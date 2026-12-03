@@ -13,10 +13,13 @@ public class Equipo {
     protected int id;
     protected String nombre;
     protected String ciudad;
-    protected String fundacion;
+    protected int fundacion;
     protected String logo;
 
-    public Equipo(int id, String nombre, String ciudad, String fundacion, String logo) {
+    public Equipo() {
+    }
+
+    public Equipo(int id, String nombre, String ciudad, int fundacion, String logo) {
         this.id = id;
         this.nombre = nombre;
         this.ciudad = ciudad;
@@ -24,14 +27,11 @@ public class Equipo {
         this.logo = logo;
     }
 
-    public Equipo(String nombre, String ciudad, String fundacion, String logo) {
+    public Equipo(String nombre, String ciudad, int fundacion, String logo) {
         this.nombre = nombre;
         this.ciudad = ciudad;
         this.fundacion = fundacion;
         this.logo = logo;
-    }
-
-    public Equipo() {
     }
 
     public int getId() {
@@ -58,11 +58,11 @@ public class Equipo {
         this.ciudad = ciudad;
     }
 
-    public String getFundacion() {
+    public int getFundacion() {
         return fundacion;
     }
 
-    public void setFundacion(String fundacion) {
+    public void setFundacion(int fundacion) {
         this.fundacion = fundacion;
     }
 
@@ -73,6 +73,8 @@ public class Equipo {
     public void setLogo(String logo) {
         this.logo = logo;
     }
+
+   
 
     @Override
     public String toString() {
