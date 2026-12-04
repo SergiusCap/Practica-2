@@ -10,38 +10,44 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class DatabaseManager {
+
     // Base de datos por defecto: <home>/.tourneymanager/tourneymanager.db
     private static final Path CARPETA = Paths.get(System.getProperty("user.home"), ".tourneymanager");
     private static final String DB_URL = "jdbc:sqlite:" + CARPETA.resolve("tourneymanager.db");
 
+    /**
+     * Devuelve una nueva conexión a la BD con las claves foráneas activadas.
+     * El caller es responsable de cerrarla (mejor con try-with-resources).
+     */
     public static Connection getConnection() throws SQLException {
         try {
             Files.createDirectories(CARPETA); // si la carpeta no existe, SQLite no puede crear el .db
         } catch (IOException e) {
             throw new SQLException("No se pudo crear la carpeta " + CARPETA, e);
         }
-        return DriverManager.getConnection(DB_URL);
+        Connection conn = DriverManager.getConnection(DB_URL);
+        try (Statement s = conn.createStatement()) {
+            s.execute("PRAGMA foreign_keys = ON"); // se activa en CADA conexión
+        }
+        return conn;
     }
 
-    
+    /**
+     * Crea las 6 tablas si todavía no existen. Se llama una sola vez al
+     * arrancar la aplicación (desde el main).
+     */
     public static void inicializar() {
-       
         String sql = """
-            PRAGMA foreign_keys = ON;
-            
-            
             CREATE TABLE IF NOT EXISTS juego (
               id      INTEGER PRIMARY KEY AUTOINCREMENT,
               nombre  TEXT    NOT NULL UNIQUE
             );
-            
-            
+
             CREATE TABLE IF NOT EXISTS rol (
               id      INTEGER PRIMARY KEY AUTOINCREMENT,
               nombre  TEXT    NOT NULL UNIQUE
             );
-            
-            
+
             CREATE TABLE IF NOT EXISTS equipo (
               id         INTEGER PRIMARY KEY AUTOINCREMENT,
               nombre     TEXT    NOT NULL UNIQUE,
@@ -49,8 +55,7 @@ public class DatabaseManager {
               fundacion  INTEGER NOT NULL CHECK (fundacion BETWEEN 1990 AND 2100),
               logo       TEXT
             );
-            
-            
+
             CREATE TABLE IF NOT EXISTS torneo (
               id        INTEGER PRIMARY KEY AUTOINCREMENT,
               nombre    TEXT    NOT NULL,
@@ -59,8 +64,7 @@ public class DatabaseManager {
               premio    REAL    NOT NULL CHECK (premio >= 0),
               online    INTEGER NOT NULL DEFAULT 0 CHECK (online IN (0,1))
             );
-            
-            
+
             CREATE TABLE IF NOT EXISTS inscripcion (
               id         INTEGER PRIMARY KEY AUTOINCREMENT,
               equipo_id  INTEGER NOT NULL REFERENCES equipo(id) ON DELETE CASCADE,
@@ -68,8 +72,7 @@ public class DatabaseManager {
               posicion   INTEGER CHECK (posicion IS NULL OR posicion >= 1),   -- NULL = aún no se ha jugado
               UNIQUE (equipo_id, torneo_id)
             );
-            
-            
+
             CREATE TABLE IF NOT EXISTS jugador (
               id         INTEGER PRIMARY KEY AUTOINCREMENT,
               equipo_id  INTEGER NOT NULL REFERENCES equipo(id) ON DELETE CASCADE,
@@ -80,7 +83,12 @@ public class DatabaseManager {
             );
             """;
         try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
-            stmt.execute(sql);
+            // se ejecuta cada CREATE TABLE por separado para asegurar que se crean las 6
+            for (String sentencia : sql.split(";")) {
+                if (!sentencia.isBlank()) {
+                    stmt.execute(sentencia);
+                }
+            }
         } catch (SQLException e) {
             System.err.println("Error al inicializar BD: " + e.getMessage());
         }
