@@ -14,13 +14,13 @@ import java.util.List;
 
 import modelo.Torneo;
 
-
 /**
  *
  * @author 2DAM
  */
 public class TorneoDAO {
-     public List<Torneo> obtenerTodos() {
+
+    public List<Torneo> obtenerTodos() {
         List<Torneo> lista = new ArrayList<>();
         String sql = "SELECT * FROM Torneo";
         // try-with-resources cierra Connection, Statement y ResultSet automáticamente  
@@ -33,7 +33,8 @@ public class TorneoDAO {
         }
         return lista;
     }
-public List<Torneo> listaPorNombre(String nombre) {
+
+    public List<Torneo> listaPorNombre(String nombre) {
         List<Torneo> lista = new ArrayList<>();
         // PreparedStatement: el ? se sustituye de forma segura por el valor  
         String sql = "SELECT * FROM torneo WHERE nombre = ? ";
@@ -49,7 +50,8 @@ public List<Torneo> listaPorNombre(String nombre) {
         }
         return lista;
     }
-public List<Torneo> listaPorFecha(String fecha) {
+
+    public List<Torneo> listaPorFecha(String fecha) {
         List<Torneo> lista = new ArrayList<>();
         // PreparedStatement: el ? se sustituye de forma segura por el valor  
         String sql = "SELECT * FROM torneo WHERE fecha = ? ";
@@ -65,8 +67,9 @@ public List<Torneo> listaPorFecha(String fecha) {
         }
         return lista;
     }
+
     public void insertar(Torneo i) {
-        String sql = "INSERT INTO equipo(nombre,juegoId,fecha,premio,online)  VALUES(?,?,?,?,?)";
+        String sql = "INSERT INTO torneo(nombre,juegoId,fecha,premio,online)  VALUES(?,?,?,?,?)";
         // RETURN_GENERATED_KEYS: recuperar el id asignado por AUTOINCREMENT  
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, i.getNombre());
@@ -74,7 +77,7 @@ public List<Torneo> listaPorFecha(String fecha) {
             ps.setString(3, i.getFecha());
             ps.setDouble(4, i.getPremio());
             ps.setBoolean(5, i.isOnline());
-            
+
             ps.executeUpdate();
             try (ResultSet rs = ps.getGeneratedKeys()) {
                 if (rs.next()) {
@@ -110,6 +113,7 @@ public List<Torneo> listaPorFecha(String fecha) {
             e.printStackTrace();
         }
     }
+
     /*id (int), nombre (String), ciudad (String), fundacion (int), logo(String) */
     private Torneo mapear(ResultSet r) throws SQLException {
         Torneo i = new Torneo();
