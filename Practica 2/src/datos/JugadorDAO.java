@@ -53,7 +53,7 @@ public class JugadorDAO {
     public List<Jugador> listaPorEquipo(int equipoId) {
         List<Jugador> lista = new ArrayList<>();
         // PreparedStatement: el ? se sustituye de forma segura por el valor  
-        String sql = "SELECT * FROM jugador WHERE equipoId = ? ";
+        String sql = "SELECT * FROM jugador WHERE equipo_Id = ? ";
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, equipoId); // posición 1 = primer ? 
             try (ResultSet r = ps.executeQuery()) {
@@ -68,7 +68,7 @@ public class JugadorDAO {
     }
 
     public void insertar(Jugador i) {
-        String sql = "INSERT INTO jugador(equipoId,rolId,nick,nombre,edad)  VALUES(?,?,?,?,?)";
+        String sql = "INSERT INTO jugador(equipo_Id,rol_Id,nick,nombre,edad)  VALUES(?,?,?,?,?)";
         // RETURN_GENERATED_KEYS: recuperar el id asignado por AUTOINCREMENT  
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, i.getEquipoId());
@@ -89,7 +89,7 @@ public class JugadorDAO {
     }
 
     public void actualizar(Jugador i) {
-        String sql = "UPDATE jugador SET equipoId=?, rolId=?,nick=?,nombre=?,edad=? WHERE id=?";
+        String sql = "UPDATE jugador SET equipo_Id=?, rol_Id=?,nick=?,nombre=?,edad=? WHERE id=?";
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, i.getEquipoId());
             ps.setInt(2, i.getRolId());
@@ -117,8 +117,8 @@ public class JugadorDAO {
     private Jugador mapear(ResultSet r) throws SQLException {
         Jugador i = new Jugador();
         i.setId(r.getInt("id"));
-        i.setEquipoId(r.getInt("equipoId"));
-        i.setRolId(r.getInt("rolId"));
+        i.setEquipoId(r.getInt("equipo_Id"));
+        i.setRolId(r.getInt("rol_Id"));
         i.setNick(r.getString("nick"));
         i.setNombre(r.getString("nombre"));
         i.setEdad(r.getInt("edad"));

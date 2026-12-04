@@ -30,7 +30,7 @@ public class InscripcionDAO {
     }
 
     public void insertar(Inscripcion i) {
-        String sql = "INSERT INTO inscripcion(equipoId,torneoId,posicion)  VALUES(?,?,?)";
+        String sql = "INSERT INTO inscripcion(equipo_Id,torneo_Id,posicion)  VALUES(?,?,?)";
         // RETURN_GENERATED_KEYS: recuperar el id asignado por AUTOINCREMENT  
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, i.getEquipoId());
@@ -49,7 +49,7 @@ public class InscripcionDAO {
     }
 
     public void actualizar(Inscripcion i) {
-        String sql = "UPDATE inscripcion SET equipoId=?,torneoId=?,posicion=? WHERE id=?";
+        String sql = "UPDATE inscripcion SET equipo_Id=?,torneo_Id=?,posicion=? WHERE id=?";
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, i.getEquipoId());
             ps.setInt(2, i.getTorneoId());
@@ -76,7 +76,7 @@ public class InscripcionDAO {
     public List<Inscripcion> listaPorEquipoId(int equipoId) {
         List<Inscripcion> lista = new ArrayList<>();
         // PreparedStatement: el ? se sustituye de forma segura por el valor  
-        String sql = "SELECT * FROM inscripcion WHERE equipoId = ? ";
+        String sql = "SELECT * FROM inscripcion WHERE equipo_id = ? ";
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, equipoId); // posición 1 = primer ? 
             try (ResultSet r = ps.executeQuery()) {
@@ -112,7 +112,7 @@ public class InscripcionDAO {
     public List<Inscripcion> listarPorTorneo(int torneoId) {
         List<Inscripcion> lista = new ArrayList<>();
         // PreparedStatement: el ? se sustituye de forma segura por el valor  
-        String sql = "SELECT * FROM inscripcion WHERE torneoId = ? order by posicion ";
+        String sql = "SELECT * FROM inscripcion WHERE torneo_Id = ? order by posicion ";
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, torneoId); // posición 1 = primer ? 
             try (ResultSet r = ps.executeQuery()) {
@@ -129,8 +129,8 @@ public class InscripcionDAO {
     private Inscripcion mapear(ResultSet r) throws SQLException {
         Inscripcion i = new Inscripcion();
         i.setId(r.getInt("id"));
-        i.setEquipoId(r.getInt("equipoId"));
-        i.setTorneoId(r.getInt("torneoId"));
+        i.setEquipoId(r.getInt("equipo_Id"));
+        i.setTorneoId(r.getInt("torneo_Id"));
         i.setPosicion(r.getInt("posicion"));
         return i;
     }
