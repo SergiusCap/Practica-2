@@ -69,7 +69,7 @@ public class TorneoDAO {
     }
 
     public void insertar(Torneo i) {
-        String sql = "INSERT INTO torneo(nombre,juegoId,fecha,premio,online)  VALUES(?,?,?,?,?)";
+        String sql = "INSERT INTO torneo(nombre,juego_id,fecha,premio,online)  VALUES(?,?,?,?,?)";
         // RETURN_GENERATED_KEYS: recuperar el id asignado por AUTOINCREMENT  
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, i.getNombre());
@@ -90,7 +90,7 @@ public class TorneoDAO {
     }
 
     public void actualizar(Torneo i) {
-        String sql = "UPDATE torneo SET nombre=?, juegoId=?,fecha=?,premio=?,online=? WHERE id=?";
+        String sql = "UPDATE torneo SET nombre=?, juego_id=?,fecha=?,premio=?,online=? WHERE id=?";
         try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, i.getNombre());
             ps.setInt(2, i.getJuegoId());
@@ -119,7 +119,7 @@ public class TorneoDAO {
         Torneo i = new Torneo();
         i.setId(r.getInt("id"));
         i.setNombre(r.getString("nombre"));
-        i.setJuegoId(r.getInt("juegoid"));
+        i.setJuegoId(r.getInt("juego_id"));
         i.setFecha(r.getString("fecha"));
         i.setPremio(r.getDouble("premio"));
         i.setOnline(r.getBoolean("online"));
