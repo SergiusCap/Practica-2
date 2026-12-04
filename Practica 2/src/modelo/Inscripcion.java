@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo;
 
 /**
@@ -9,20 +5,20 @@ package modelo;
  * @author 2DAM
  */
 public class Inscripcion {
-  
+
     protected int id;
     protected int equipoId;
     protected int torneoId;
-    protected int posicion;
-
-    public Inscripcion(int id, int equipoId, int torneoId, int posicion) {
+    protected Integer posicion; 
+    
+    public Inscripcion(int id, int equipoId, int torneoId, Integer posicion) {
         this.id = id;
         this.equipoId = equipoId;
         this.torneoId = torneoId;
         this.posicion = posicion;
     }
 
-    public Inscripcion(int equipoId, int torneoId, int posicion) {
+    public Inscripcion(int equipoId, int torneoId, Integer posicion) {
         this.equipoId = equipoId;
         this.torneoId = torneoId;
         this.posicion = posicion;
@@ -55,11 +51,11 @@ public class Inscripcion {
         this.torneoId = torneoId;
     }
 
-    public int getPosicion() {
+    public Integer getPosicion() {
         return posicion;
     }
 
-    public void setPosicion(int posicion) {
+    public void setPosicion(Integer posicion) {
         this.posicion = posicion;
     }
 
@@ -67,8 +63,4 @@ public class Inscripcion {
     public String toString() {
         return "Inscripcion{" + "id=" + id + ", equipoId=" + equipoId + ", torneoId=" + torneoId + ", posicion=" + posicion + '}';
     }
-    
-    
-    
-    
 }
