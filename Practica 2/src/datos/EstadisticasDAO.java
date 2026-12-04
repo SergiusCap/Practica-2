@@ -26,7 +26,9 @@ Map<String,Integer> ranking() — Nombre del equipo → puntos
      */
     
     public int equiposInscritos(int torneoId) {
-    String sql = "SELECT COUNT(DISTINCT equipoId) FROM inscripcion WHERE torneoId = ?";
+    // línea 29
+String sql = "SELECT COUNT(DISTINCT equipo_id) FROM inscripcion WHERE torneo_id = ?";
+
     try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
         ps.setInt(1, torneoId);
         try (ResultSet r = ps.executeQuery()) {
@@ -60,7 +62,7 @@ Map<String,Integer> ranking() — Nombre del equipo → puntos
             + "    WHEN i.posicion IS NOT NULL THEN 1 "
             + "    ELSE 0 END) AS puntos "
             + "FROM equipo e "
-            + "LEFT JOIN inscripcion i ON i.equipoId = e.id "
+            + "LEFT JOIN inscripcion i ON i.equipo_id  = e.id "
             + "GROUP BY e.id, e.nombre "
             + "ORDER BY puntos DESC";
     try (Connection c = DatabaseManager.getConnection(); Statement s = c.createStatement(); ResultSet r = s.executeQuery(sql)) {
