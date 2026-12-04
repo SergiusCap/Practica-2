@@ -1,128 +1,116 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package datos;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-
 import modelo.Torneo;
 
 /**
+ * DAO de la tabla torneo. Orden de listar(): fecha. buscar(): nombre.
  *
  * @author 2DAM
  */
 public class TorneoDAO {
 
-    public List<Torneo> obtenerTodos() {
+    
+    public List<Torneo> listar() {
         List<Torneo> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Torneo";
-        // try-with-resources cierra Connection, Statement y ResultSet automáticamente  
-        try (Connection c = DatabaseManager.getConnection(); Statement s = c.createStatement(); ResultSet r = s.executeQuery(sql)) {
-            while (r.next()) {
-                lista.add(mapear(r));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        String sql = "SELECT * FROM torneo ORDER BY fecha";
+        // try-with-resources cierra Connection, Statement y ResultSet automáticamente
+        try (Connection c = DatabaseManager.getConnection();
+             Statement s = c.createStatement();
+             ResultSet r = s.executeQuery(sql)) {
+            while (r.next()) lista.add(mapear(r));
+        } catch (SQLException e) { e.printStackTrace(); }
         return lista;
     }
 
-    public List<Torneo> listaPorNombre(String nombre) {
-        List<Torneo> lista = new ArrayList<>();
-        // PreparedStatement: el ? se sustituye de forma segura por el valor  
-        String sql = "SELECT * FROM torneo WHERE nombre = ? ";
-        try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, nombre); // posición 1 = primer ? 
+    
+    public Torneo obtenerPorId(int id) {
+        String sql = "SELECT * FROM torneo WHERE id = ?";
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, id); // posición 1 = primer ?
             try (ResultSet r = ps.executeQuery()) {
-                while (r.next()) {
-                    lista.add(mapear(r));
-                }
+                if (r.next()) return mapear(r);
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return lista;
+        } catch (SQLException e) { e.printStackTrace(); }
+        return null; 
     }
 
-    public List<Torneo> listaPorFecha(String fecha) {
+    
+    public List<Torneo> buscar(String texto) {
         List<Torneo> lista = new ArrayList<>();
-        // PreparedStatement: el ? se sustituye de forma segura por el valor  
-        String sql = "SELECT * FROM torneo WHERE fecha = ? ";
-        try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, fecha); // posición 1 = primer ? 
+        String sql = "SELECT * FROM torneo WHERE nombre LIKE ? ORDER BY fecha";
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, "%" + texto + "%"); // % = cualquier texto delante o detrás
             try (ResultSet r = ps.executeQuery()) {
-                while (r.next()) {
-                    lista.add(mapear(r));
-                }
+                while (r.next()) lista.add(mapear(r));
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        } catch (SQLException e) { e.printStackTrace(); }
         return lista;
     }
 
-    public void insertar(Torneo i) {
-        String sql = "INSERT INTO torneo(nombre,juego_id,fecha,premio,online)  VALUES(?,?,?,?,?)";
-        // RETURN_GENERATED_KEYS: recuperar el id asignado por AUTOINCREMENT  
-        try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setString(1, i.getNombre());
-            ps.setInt(2, i.getJuegoId());
-            ps.setString(3, i.getFecha());
-            ps.setDouble(4, i.getPremio());
-            ps.setBoolean(5, i.isOnline());
-
+   
+    public int insertar(Torneo t) {
+        String sql = "INSERT INTO torneo(nombre, juego_id, fecha, premio, online) VALUES(?,?,?,?,?)";
+        // RETURN_GENERATED_KEYS: recuperar el id asignado por AUTOINCREMENT
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, t.getNombre());
+            ps.setInt(2, t.getJuegoId());
+            ps.setString(3, t.getFecha());
+            ps.setDouble(4, t.getPremio());
+            ps.setBoolean(5, t.isOnline()); 
             ps.executeUpdate();
             try (ResultSet rs = ps.getGeneratedKeys()) {
                 if (rs.next()) {
-                    i.setId(rs.getInt(1)); // guardamos el id en el objeto  
+                    t.setId(rs.getInt(1)); 
+                    return t.getId();
                 }
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return -1;
     }
 
-    public void actualizar(Torneo i) {
-        String sql = "UPDATE torneo SET nombre=?, juego_id=?,fecha=?,premio=?,online=? WHERE id=?";
-        try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, i.getNombre());
-            ps.setInt(2, i.getJuegoId());
-            ps.setString(3, i.getFecha());
-            ps.setDouble(4, i.getPremio());
-            ps.setBoolean(5, i.isOnline());
-            ps.setInt(6, i.getId());
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    
+    public boolean actualizar(Torneo t) {
+        String sql = "UPDATE torneo SET nombre=?, juego_id=?, fecha=?, premio=?, online=? WHERE id=?";
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, t.getNombre());
+            ps.setInt(2, t.getJuegoId());
+            ps.setString(3, t.getFecha());
+            ps.setDouble(4, t.getPremio());
+            ps.setBoolean(5, t.isOnline());
+            ps.setInt(6, t.getId());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) { e.printStackTrace(); }
+        return false;
     }
 
-    public void eliminar(int id) {
+    
+    
+    public boolean eliminar(int id) {
         String sql = "DELETE FROM torneo WHERE id = ?";
-        try (Connection c = DatabaseManager.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) { e.printStackTrace(); }
+        return false;
     }
 
-    /*id (int), nombre (String), ciudad (String), fundacion (int), logo(String) */
+   
     private Torneo mapear(ResultSet r) throws SQLException {
-        Torneo i = new Torneo();
-        i.setId(r.getInt("id"));
-        i.setNombre(r.getString("nombre"));
-        i.setJuegoId(r.getInt("juego_id"));
-        i.setFecha(r.getString("fecha"));
-        i.setPremio(r.getDouble("premio"));
-        i.setOnline(r.getBoolean("online"));
-        return i;
+        Torneo t = new Torneo();
+        t.setId(r.getInt("id"));
+        t.setNombre(r.getString("nombre"));
+        t.setJuegoId(r.getInt("juego_id"));
+        t.setFecha(r.getString("fecha"));
+        t.setPremio(r.getDouble("premio"));
+        t.setOnline(r.getBoolean("online"));
+        return t;
     }
 }
