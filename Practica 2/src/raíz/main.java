@@ -17,7 +17,6 @@ public class main {
         datos.DatabaseManager.inicializar();
         datos.DatosdePrueba.cargarSiVacia();
 
-        
     }
 
 }
