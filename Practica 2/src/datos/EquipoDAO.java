@@ -6,7 +6,7 @@ import java.util.List;
 import modelo.Equipo;
 
 /**
- * DAO de la tabla equipo. Orden de listar(): nombre. buscar(): nombre y ciudad.
+ * DAO de la tabla equipo.
  *
  * @author 2DAM
  */
@@ -16,7 +16,7 @@ public class EquipoDAO {
     public List<Equipo> listar() {
         List<Equipo> lista = new ArrayList<>();
         String sql = "SELECT * FROM equipo ORDER BY nombre";
-        // try-with-resources cierra Connection, Statement y ResultSet automáticamente
+       
         try (Connection c = DatabaseManager.getConnection();
              Statement s = c.createStatement();
              ResultSet r = s.executeQuery(sql)) {
@@ -30,12 +30,12 @@ public class EquipoDAO {
         String sql = "SELECT * FROM equipo WHERE id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, id); // posición 1 = primer ?
+            ps.setInt(1, id); 
             try (ResultSet r = ps.executeQuery()) {
                 if (r.next()) return mapear(r);
             }
         } catch (SQLException e) { e.printStackTrace(); }
-        return null; // no existe
+        return null; 
     }
 
 
@@ -57,7 +57,7 @@ public class EquipoDAO {
     
     public int insertar(Equipo e) {
         String sql = "INSERT INTO equipo(nombre, ciudad, fundacion, logo) VALUES(?,?,?,?)";
-        // RETURN_GENERATED_KEYS: recuperar el id asignado por AUTOINCREMENT
+       
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, e.getNombre());

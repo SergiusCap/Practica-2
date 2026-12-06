@@ -6,7 +6,7 @@ import java.util.List;
 import modelo.Torneo;
 
 /**
- * DAO de la tabla torneo. Orden de listar(): fecha. buscar(): nombre.
+ * DAO de la tabla torneo
  *
  * @author 2DAM
  */
@@ -16,7 +16,7 @@ public class TorneoDAO {
     public List<Torneo> listar() {
         List<Torneo> lista = new ArrayList<>();
         String sql = "SELECT * FROM torneo ORDER BY fecha";
-        // try-with-resources cierra Connection, Statement y ResultSet automáticamente
+        
         try (Connection c = DatabaseManager.getConnection();
              Statement s = c.createStatement();
              ResultSet r = s.executeQuery(sql)) {
@@ -30,7 +30,7 @@ public class TorneoDAO {
         String sql = "SELECT * FROM torneo WHERE id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, id); // posición 1 = primer ?
+            ps.setInt(1, id);
             try (ResultSet r = ps.executeQuery()) {
                 if (r.next()) return mapear(r);
             }
@@ -44,7 +44,7 @@ public class TorneoDAO {
         String sql = "SELECT * FROM torneo WHERE nombre LIKE ? ORDER BY fecha";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, "%" + texto + "%"); // % = cualquier texto delante o detrás
+            ps.setString(1, "%" + texto + "%");
             try (ResultSet r = ps.executeQuery()) {
                 while (r.next()) lista.add(mapear(r));
             }
@@ -55,7 +55,7 @@ public class TorneoDAO {
    
     public int insertar(Torneo t) {
         String sql = "INSERT INTO torneo(nombre, juego_id, fecha, premio, online) VALUES(?,?,?,?,?)";
-        // RETURN_GENERATED_KEYS: recuperar el id asignado por AUTOINCREMENT
+       
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, t.getNombre());

@@ -11,14 +11,11 @@ import java.sql.Statement;
 
 public class DatabaseManager {
 
-    // Base de datos por defecto: <home>/.tourneymanager/tourneymanager.db
+   
     private static final Path CARPETA = Paths.get(System.getProperty("user.home"), ".tourneymanager");
     private static final String DB_URL = "jdbc:sqlite:" + CARPETA.resolve("tourneymanager.db");
 
-    /**
-     * Devuelve una nueva conexión a la BD con las claves foráneas activadas.
-     * El caller es responsable de cerrarla (mejor con try-with-resources).
-     */
+    
     public static Connection getConnection() throws SQLException {
         try {
             Files.createDirectories(CARPETA); // si la carpeta no existe, SQLite no puede crear el .db
@@ -32,10 +29,7 @@ public class DatabaseManager {
         return conn;
     }
 
-    /**
-     * Crea las 6 tablas si todavía no existen. Se llama una sola vez al
-     * arrancar la aplicación (desde el main).
-     */
+   
     public static void inicializar() {
         String sql = """
             CREATE TABLE IF NOT EXISTS juego (
@@ -83,7 +77,7 @@ public class DatabaseManager {
             );
             """;
         try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
-            // se ejecuta cada CREATE TABLE por separado para asegurar que se crean las 6
+            
             for (String sentencia : sql.split(";")) {
                 if (!sentencia.isBlank()) {
                     stmt.execute(sentencia);

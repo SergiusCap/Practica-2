@@ -6,12 +6,7 @@ import java.util.List;
 import modelo.Inscripcion;
 
 /**
- * DAO de la tabla inscripcion (relación equipo - torneo).
- * Orden de listar(): torneo y posición (las NULL al final).
- * Reglas:
- *  - Un torneo admite como máximo 16 equipos: la inscripción 17 devuelve -1.
- *  - En un torneo no puede haber dos equipos con la misma posición:
- *    insertar devuelve -1 y actualizar devuelve false.
+ * DAO de la tabla inscripcion 
  *
  * @author 2DAM
  */

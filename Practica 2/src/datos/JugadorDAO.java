@@ -6,8 +6,7 @@ import java.util.List;
 import modelo.Jugador;
 
 /**
- * DAO de la tabla jugador. Orden de listar(): equipo y nick. buscar(): nick y nombre.
- * Regla: un equipo tiene como máximo 7 jugadores (el octavo insertar devuelve -1).
+ * DAO de la tabla jugador.
  *
  * @author 2DAM
  */

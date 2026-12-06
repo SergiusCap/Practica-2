@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import modelo.*;
 
 /**
- * Datos de prueba del anexo. Solo se cargan si la base de datos está vacía.
+ * Datos de prueba del anexo
  *
  * @author 2DAM
  */
@@ -13,7 +13,7 @@ public class DatosdePrueba {
     public static void cargarSiVacia() {
         JuegoDAO juegoDAO = new JuegoDAO();
         if (!juegoDAO.listar().isEmpty()) {
-            return; // ya hay datos
+            return; 
         }
         RolDAO rolDAO = new RolDAO();
         EquipoDAO equipoDAO = new EquipoDAO();
@@ -21,7 +21,7 @@ public class DatosdePrueba {
         TorneoDAO torneoDAO = new TorneoDAO();
         InscripcionDAO inscripcionDAO = new InscripcionDAO();
 
-        // ── JUEGOS ────────────────────────────────────────────
+       
         Juego lol = new Juego("League of Legends");
         Juego valorant = new Juego("Valorant");
         Juego rocket = new Juego("Rocket League");
@@ -33,7 +33,7 @@ public class DatosdePrueba {
         juegoDAO.insertar(fc);
         juegoDAO.insertar(fortnite);
 
-        // ── ROLES ─────────────────────────────────────────────
+       
         Rol capitan = new Rol("Capitán");
         Rol titular = new Rol("Titular");
         Rol suplente = new Rol("Suplente");
@@ -43,7 +43,7 @@ public class DatosdePrueba {
         rolDAO.insertar(suplente);
         rolDAO.insertar(entrenador);
 
-        // ── EQUIPOS (8) ───────────────────────────────────────
+       
         Equipo e1 = new Equipo("Izquierdo FP", "Zaragoza", 2018, null);
         Equipo e2 = new Equipo("Derecho FP", "Zaragoza", 2020, null);
         Equipo e3 = new Equipo("Medio FP", "Huesca", 2019, null);
@@ -61,7 +61,7 @@ public class DatosdePrueba {
         equipoDAO.insertar(e7);
         equipoDAO.insertar(e8);
 
-        // ── JUGADORES (3 por equipo) ──────────────────────────
+        
         jugadorDAO.insertar(new Jugador(e1.getId(), capitan.getId(), "Messi", "Leo Mesi", 21));
         jugadorDAO.insertar(new Jugador(e1.getId(), titular.getId(), "Cristiano", "Cristi Ano", 19));
         jugadorDAO.insertar(new Jugador(e1.getId(), suplente.getId(), "PedroSanxe", "Ladron", 17));
@@ -94,9 +94,7 @@ public class DatosdePrueba {
         jugadorDAO.insertar(new Jugador(e8.getId(), titular.getId(), "XPeke", "Enrique Cedeño", 19));
         jugadorDAO.insertar(new Jugador(e8.getId(), titular.getId(), "Elbokeron", "Andrés Alguacil", 21));
 
-        // ── TORNEOS (6) ───────────────────────────────────────
-        // Fechas contadas desde hoy para que siempre haya pasados, uno en los
-        // próximos 7 días y futuros, se ejecute el día que se ejecute
+        
         LocalDate hoy = LocalDate.now();
         Torneo t1 = new Torneo("Copa Otoño", lol.getId(), hoy.minusDays(60).toString(), 500, false);
         Torneo t2 = new Torneo("Liga Cierzo", valorant.getId(), hoy.minusDays(20).toString(), 750, true);
@@ -111,8 +109,7 @@ public class DatosdePrueba {
         torneoDAO.insertar(t5); // futuro
         torneoDAO.insertar(t6); // futuro
 
-        // ── INSCRIPCIONES (15 con posición en los torneos pasados) ──
-        // Copa Otoño: 8 equipos, posiciones 1 a 8
+       
         inscripcionDAO.insertar(new Inscripcion(e1.getId(), t1.getId(), 1));
         inscripcionDAO.insertar(new Inscripcion(e2.getId(), t1.getId(), 2));
         inscripcionDAO.insertar(new Inscripcion(e3.getId(), t1.getId(), 3));
@@ -121,7 +118,7 @@ public class DatosdePrueba {
         inscripcionDAO.insertar(new Inscripcion(e6.getId(), t1.getId(), 6));
         inscripcionDAO.insertar(new Inscripcion(e7.getId(), t1.getId(), 7));
         inscripcionDAO.insertar(new Inscripcion(e8.getId(), t1.getId(), 8));
-        // Liga Cierzo: 7 equipos, posiciones 1 a 7
+        
         inscripcionDAO.insertar(new Inscripcion(e5.getId(), t2.getId(), 1));
         inscripcionDAO.insertar(new Inscripcion(e1.getId(), t2.getId(), 2));
         inscripcionDAO.insertar(new Inscripcion(e3.getId(), t2.getId(), 3));
