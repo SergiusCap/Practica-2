@@ -55,6 +55,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         LblTotalEquipos = new javax.swing.JLabel();
         LblTotalTorneos = new javax.swing.JLabel();
         LblTotalInscripciones = new javax.swing.JLabel();
+        BarraMenu = new javax.swing.JMenuBar();
+        MenuArchivo = new javax.swing.JMenu();
+        MenuEdicion = new javax.swing.JMenu();
+        MenuVer = new javax.swing.JMenu();
+        MenuAyuda = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 650));
@@ -109,7 +114,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaJugadores.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         jScrollPane2.setViewportView(TablaJugadores);
 
-        DivideEquipos.setRightComponent(jScrollPane2);
+        DivideEquipos.setBottomComponent(jScrollPane2);
 
         Equipos.add(DivideEquipos, java.awt.BorderLayout.CENTER);
 
@@ -193,6 +198,20 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(PanelEstadisticas, java.awt.BorderLayout.SOUTH);
 
+        MenuArchivo.setText("Archivo");
+        BarraMenu.add(MenuArchivo);
+
+        MenuEdicion.setText("Edición");
+        BarraMenu.add(MenuEdicion);
+
+        MenuVer.setText("Ver");
+        BarraMenu.add(MenuVer);
+
+        MenuAyuda.setText("Ayuda");
+        BarraMenu.add(MenuAyuda);
+
+        setJMenuBar(BarraMenu);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -226,6 +245,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuBar BarraMenu;
     private javax.swing.JButton BtnAñadirJugador;
     private javax.swing.JButton BtnEditarJugador;
     private javax.swing.JButton BtnQuitarJugador;
@@ -237,6 +257,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel LblTotalEquipos;
     private javax.swing.JLabel LblTotalInscripciones;
     private javax.swing.JLabel LblTotalTorneos;
+    private javax.swing.JMenu MenuArchivo;
+    private javax.swing.JMenu MenuAyuda;
+    private javax.swing.JMenu MenuEdicion;
+    private javax.swing.JMenu MenuVer;
     private javax.swing.JPanel PanelBotonesJugadores;
     private javax.swing.JPanel PanelBuscarEquipos;
     private javax.swing.JPanel PanelBuscarTorneos;
