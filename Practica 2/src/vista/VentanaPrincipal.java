@@ -49,6 +49,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ScrollTorneos = new javax.swing.JScrollPane();
         TablaTorneos = new javax.swing.JTable();
         Inscripciones = new javax.swing.JPanel();
+        ScrollInscripciones = new javax.swing.JScrollPane();
+        TablaInscripciones = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 650));
@@ -152,16 +154,25 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Torneos", Torneos);
 
-        javax.swing.GroupLayout InscripcionesLayout = new javax.swing.GroupLayout(Inscripciones);
-        Inscripciones.setLayout(InscripcionesLayout);
-        InscripcionesLayout.setHorizontalGroup(
-            InscripcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        InscripcionesLayout.setVerticalGroup(
-            InscripcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 265, Short.MAX_VALUE)
-        );
+        Inscripciones.setLayout(new java.awt.BorderLayout());
+
+        TablaInscripciones.setAutoCreateRowSorter(true);
+        TablaInscripciones.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        TablaInscripciones.setRowHeight(26);
+        TablaInscripciones.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        ScrollInscripciones.setViewportView(TablaInscripciones);
+
+        Inscripciones.add(ScrollInscripciones, java.awt.BorderLayout.CENTER);
 
         jTabbedPane1.addTab("Inscripciones", Inscripciones);
 
@@ -211,8 +222,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel PanelBotonesJugadores;
     private javax.swing.JPanel PanelBuscarEquipos;
     private javax.swing.JPanel PanelBuscarTorneos;
+    private javax.swing.JScrollPane ScrollInscripciones;
     private javax.swing.JScrollPane ScrollTorneos;
     private javax.swing.JTable TablaEquipos;
+    private javax.swing.JTable TablaInscripciones;
     private javax.swing.JTable TablaJugadores;
     private javax.swing.JTable TablaTorneos;
     private javax.swing.JPanel Torneos;
