@@ -51,6 +51,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Inscripciones = new javax.swing.JPanel();
         ScrollInscripciones = new javax.swing.JScrollPane();
         TablaInscripciones = new javax.swing.JTable();
+        PanelEstadisticas = new javax.swing.JPanel();
+        LblTotalEquipos = new javax.swing.JLabel();
+        LblTotalTorneos = new javax.swing.JLabel();
+        LblTotalInscripciones = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 650));
@@ -178,6 +182,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(jTabbedPane1, java.awt.BorderLayout.CENTER);
 
+        LblTotalEquipos.setText("Equipos: 0");
+        PanelEstadisticas.add(LblTotalEquipos);
+
+        LblTotalTorneos.setText("Torneos: 0");
+        PanelEstadisticas.add(LblTotalTorneos);
+
+        LblTotalInscripciones.setText("Inscripciones: 0");
+        PanelEstadisticas.add(LblTotalInscripciones);
+
+        getContentPane().add(PanelEstadisticas, java.awt.BorderLayout.SOUTH);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -219,9 +234,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel Inscripciones;
     private javax.swing.JLabel LblBuscarEquipos;
     private javax.swing.JLabel LblBuscarTorneos;
+    private javax.swing.JLabel LblTotalEquipos;
+    private javax.swing.JLabel LblTotalInscripciones;
+    private javax.swing.JLabel LblTotalTorneos;
     private javax.swing.JPanel PanelBotonesJugadores;
     private javax.swing.JPanel PanelBuscarEquipos;
     private javax.swing.JPanel PanelBuscarTorneos;
+    private javax.swing.JPanel PanelEstadisticas;
     private javax.swing.JScrollPane ScrollInscripciones;
     private javax.swing.JScrollPane ScrollTorneos;
     private javax.swing.JTable TablaEquipos;
