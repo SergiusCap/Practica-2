@@ -47,6 +47,24 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaJugadores.setModel(modeloJugadores);
         TablaTorneos.setModel(modeloTorneos);
         TablaInscripciones.setModel(modeloInscripciones);
+
+        TablaEquipos.getSelectionModel().addListSelectionListener(evento -> {
+            if (!evento.getValueIsAdjusting()) {
+                cargarJugadoresDelEquipoSeleccionado();
+            }
+        });
+    }
+
+    private void cargarJugadoresDelEquipoSeleccionado() {
+        int filaVista = TablaEquipos.getSelectedRow();
+        if (filaVista < 0) {
+            modeloJugadores.setJugadores(new ArrayList<>());
+            return;
+        }
+
+        int filaModelo = TablaEquipos.convertRowIndexToModel(filaVista);
+        int equipoId = modeloEquipos.getEquipo(filaModelo).getId();
+        modeloJugadores.setJugadores(daoJugadores.listarPorEquipo(equipoId));
     }
 
     /**
