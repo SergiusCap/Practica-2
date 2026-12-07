@@ -28,6 +28,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        PopupTablas = new javax.swing.JPopupMenu();
+        PopupEditar = new javax.swing.JMenuItem();
+        PopupEliminar = new javax.swing.JMenuItem();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         Equipos = new javax.swing.JPanel();
         PanelBuscarEquipos = new javax.swing.JPanel();
@@ -70,6 +73,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         MenuAyuda = new javax.swing.JMenu();
         ItemAcercaDe = new javax.swing.JMenuItem();
 
+        PopupEditar.setText("Editar");
+        PopupTablas.add(PopupEditar);
+
+        PopupEliminar.setText("Eliminar");
+        PopupTablas.add(PopupEliminar);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 650));
 
@@ -91,6 +100,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         DivideEquipos.setResizeWeight(0.5);
 
         TablaEquipos.setAutoCreateRowSorter(true);
+        TablaEquipos.setComponentPopupMenu(PopupTablas);
         TablaEquipos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -109,6 +119,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         DivideEquipos.setTopComponent(jScrollPane1);
 
         TablaJugadores.setAutoCreateRowSorter(true);
+        TablaJugadores.setComponentPopupMenu(PopupTablas);
         TablaJugadores.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -153,6 +164,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Torneos.add(PanelBuscarTorneos, java.awt.BorderLayout.NORTH);
 
         TablaTorneos.setAutoCreateRowSorter(true);
+        TablaTorneos.setComponentPopupMenu(PopupTablas);
         TablaTorneos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -175,6 +187,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Inscripciones.setLayout(new java.awt.BorderLayout());
 
         TablaInscripciones.setAutoCreateRowSorter(true);
+        TablaInscripciones.setComponentPopupMenu(PopupTablas);
         TablaInscripciones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -318,6 +331,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel PanelBuscarEquipos;
     private javax.swing.JPanel PanelBuscarTorneos;
     private javax.swing.JPanel PanelEstadisticas;
+    private javax.swing.JMenuItem PopupEditar;
+    private javax.swing.JMenuItem PopupEliminar;
+    private javax.swing.JPopupMenu PopupTablas;
     private javax.swing.JScrollPane ScrollInscripciones;
     private javax.swing.JScrollPane ScrollTorneos;
     private javax.swing.JTable TablaEquipos;
