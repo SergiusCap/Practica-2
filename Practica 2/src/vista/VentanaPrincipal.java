@@ -30,6 +30,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jTabbedPane1 = new javax.swing.JTabbedPane();
         Equipos = new javax.swing.JPanel();
+        PanelBuscarEquipos = new javax.swing.JPanel();
+        LblBuscarEquipos = new javax.swing.JLabel();
+        TxtBuscarEquipos = new javax.swing.JTextField();
         DivideEquipos = new javax.swing.JSplitPane();
         jScrollPane1 = new javax.swing.JScrollPane();
         TablaEquipos = new javax.swing.JTable();
@@ -42,6 +45,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setMaximumSize(new java.awt.Dimension(1000, 650));
 
         Equipos.setLayout(new java.awt.BorderLayout());
+
+        PanelBuscarEquipos.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        LblBuscarEquipos.setText("Buscar:");
+        PanelBuscarEquipos.add(LblBuscarEquipos);
+
+        TxtBuscarEquipos.setColumns(20);
+        PanelBuscarEquipos.add(TxtBuscarEquipos);
+
+        Equipos.add(PanelBuscarEquipos, java.awt.BorderLayout.NORTH);
 
         DivideEquipos.setDividerSize(8);
         DivideEquipos.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
@@ -77,7 +90,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        TablaJugadores.setRowHeight(26);
         TablaJugadores.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         jScrollPane2.setViewportView(TablaJugadores);
 
@@ -147,9 +159,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JSplitPane DivideEquipos;
     private javax.swing.JPanel Equipos;
     private javax.swing.JPanel Inscripciones;
+    private javax.swing.JLabel LblBuscarEquipos;
+    private javax.swing.JPanel PanelBuscarEquipos;
     private javax.swing.JTable TablaEquipos;
     private javax.swing.JTable TablaJugadores;
     private javax.swing.JPanel Torneos;
+    private javax.swing.JTextField TxtBuscarEquipos;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
