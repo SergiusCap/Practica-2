@@ -4,6 +4,12 @@
  */
 package vista;
 
+import datos.EquipoDAO;
+import datos.InscripcionDAO;
+import datos.JugadorDAO;
+import datos.TorneoDAO;
+import java.util.ArrayList;
+
 /**
  *
  * @author roter
@@ -12,11 +18,35 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
+    private final EquipoDAO daoEquipos = new EquipoDAO();
+    private final JugadorDAO daoJugadores = new JugadorDAO();
+    private final TorneoDAO daoTorneos = new TorneoDAO();
+    private final InscripcionDAO daoInscripciones = new InscripcionDAO();
+
+    private EquiposTableModel modeloEquipos;
+    private JugadoresTableModel modeloJugadores;
+    private TorneosTableModel modeloTorneos;
+    private InscripcionesTableModel modeloInscripciones;
+
     /**
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
         initComponents();
+        configurarTablas();
+        setLocationRelativeTo(null);
+    }
+
+    private void configurarTablas() {
+        modeloEquipos = new EquiposTableModel(daoEquipos.listar());
+        modeloJugadores = new JugadoresTableModel(new ArrayList<>());
+        modeloTorneos = new TorneosTableModel(daoTorneos.listar());
+        modeloInscripciones = new InscripcionesTableModel(daoInscripciones.listar());
+
+        TablaEquipos.setModel(modeloEquipos);
+        TablaJugadores.setModel(modeloJugadores);
+        TablaTorneos.setModel(modeloTorneos);
+        TablaInscripciones.setModel(modeloInscripciones);
     }
 
     /**

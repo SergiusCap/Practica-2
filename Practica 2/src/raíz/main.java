@@ -16,8 +16,7 @@ public class main {
     public static void main(String[] args) {
         datos.DatabaseManager.inicializar();
         datos.DatosdePrueba.cargarSiVacia();
-
-        
+        vista.VentanaPrincipal.main(args);
     }
 
 }
