@@ -32,7 +32,7 @@ public class InscripcionDAO {
         String sql = "SELECT * FROM inscripcion WHERE id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, id); // posición 1 = primer ?
+            ps.setInt(1, id); 
             try (ResultSet r = ps.executeQuery()) {
                 if (r.next()) return mapear(r);
             }
