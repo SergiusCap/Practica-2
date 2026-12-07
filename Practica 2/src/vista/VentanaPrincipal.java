@@ -31,6 +31,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PopupTablas = new javax.swing.JPopupMenu();
         PopupEditar = new javax.swing.JMenuItem();
         PopupEliminar = new javax.swing.JMenuItem();
+        SelectorCSV = new javax.swing.JFileChooser();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         Equipos = new javax.swing.JPanel();
         PanelBuscarEquipos = new javax.swing.JPanel();
@@ -78,6 +79,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         PopupEliminar.setText("Eliminar");
         PopupTablas.add(PopupEliminar);
+
+        SelectorCSV.setDialogType(javax.swing.JFileChooser.SAVE_DIALOG);
+        SelectorCSV.setDialogTitle("Exportar CSV");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 650));
@@ -223,6 +227,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         MenuArchivo.setText("Archivo");
 
         ItemExportarCSV.setText("Exportar CSV");
+        ItemExportarCSV.addActionListener(this::ItemExportarCSVActionPerformed);
         MenuArchivo.add(ItemExportarCSV);
 
         ItemSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
@@ -275,6 +280,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void TxtBuscarEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtBuscarEquiposActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_TxtBuscarEquiposActionPerformed
+
+    private void ItemExportarCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemExportarCSVActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ItemExportarCSVActionPerformed
 
     /**
      * @param args the command line arguments
@@ -336,6 +345,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPopupMenu PopupTablas;
     private javax.swing.JScrollPane ScrollInscripciones;
     private javax.swing.JScrollPane ScrollTorneos;
+    private javax.swing.JFileChooser SelectorCSV;
     private javax.swing.JTable TablaEquipos;
     private javax.swing.JTable TablaInscripciones;
     private javax.swing.JTable TablaJugadores;
