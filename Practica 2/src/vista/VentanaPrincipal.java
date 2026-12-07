@@ -31,6 +31,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jTabbedPane1 = new javax.swing.JTabbedPane();
         Equipos = new javax.swing.JPanel();
         DivideEquipos = new javax.swing.JSplitPane();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        TablaEquipos = new javax.swing.JTable();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        TablaJugadores = new javax.swing.JTable();
         Torneos = new javax.swing.JPanel();
         Inscripciones = new javax.swing.JPanel();
 
@@ -42,6 +46,43 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         DivideEquipos.setDividerSize(8);
         DivideEquipos.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
         DivideEquipos.setResizeWeight(0.5);
+
+        TablaEquipos.setAutoCreateRowSorter(true);
+        TablaEquipos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        TablaEquipos.setRowHeight(26);
+        TablaEquipos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane1.setViewportView(TablaEquipos);
+
+        DivideEquipos.setTopComponent(jScrollPane1);
+
+        TablaJugadores.setAutoCreateRowSorter(true);
+        TablaJugadores.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        TablaJugadores.setRowHeight(26);
+        TablaJugadores.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane2.setViewportView(TablaJugadores);
+
+        DivideEquipos.setRightComponent(jScrollPane2);
+
         Equipos.add(DivideEquipos, java.awt.BorderLayout.CENTER);
 
         jTabbedPane1.addTab("Equipos", Equipos);
@@ -106,7 +147,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JSplitPane DivideEquipos;
     private javax.swing.JPanel Equipos;
     private javax.swing.JPanel Inscripciones;
+    private javax.swing.JTable TablaEquipos;
+    private javax.swing.JTable TablaJugadores;
     private javax.swing.JPanel Torneos;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
     // End of variables declaration//GEN-END:variables
 }
