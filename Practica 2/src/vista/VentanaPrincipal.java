@@ -38,6 +38,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaEquipos = new javax.swing.JTable();
         jScrollPane2 = new javax.swing.JScrollPane();
         TablaJugadores = new javax.swing.JTable();
+        PanelBotonesJugadores = new javax.swing.JPanel();
+        BtnAñadirJugador = new javax.swing.JButton();
+        BtnEditarJugador = new javax.swing.JButton();
+        BtnQuitarJugador = new javax.swing.JButton();
         Torneos = new javax.swing.JPanel();
         Inscripciones = new javax.swing.JPanel();
 
@@ -52,6 +56,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PanelBuscarEquipos.add(LblBuscarEquipos);
 
         TxtBuscarEquipos.setColumns(20);
+        TxtBuscarEquipos.addActionListener(this::TxtBuscarEquiposActionPerformed);
         PanelBuscarEquipos.add(TxtBuscarEquipos);
 
         Equipos.add(PanelBuscarEquipos, java.awt.BorderLayout.NORTH);
@@ -97,6 +102,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         Equipos.add(DivideEquipos, java.awt.BorderLayout.CENTER);
 
+        BtnAñadirJugador.setText("Añadir");
+        PanelBotonesJugadores.add(BtnAñadirJugador);
+
+        BtnEditarJugador.setText("Editar");
+        PanelBotonesJugadores.add(BtnEditarJugador);
+
+        BtnQuitarJugador.setText("Quitar");
+        PanelBotonesJugadores.add(BtnQuitarJugador);
+
+        Equipos.add(PanelBotonesJugadores, java.awt.BorderLayout.SOUTH);
+
         jTabbedPane1.addTab("Equipos", Equipos);
 
         javax.swing.GroupLayout TorneosLayout = new javax.swing.GroupLayout(Torneos);
@@ -130,6 +146,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void TxtBuscarEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtBuscarEquiposActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtBuscarEquiposActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -156,10 +176,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BtnAñadirJugador;
+    private javax.swing.JButton BtnEditarJugador;
+    private javax.swing.JButton BtnQuitarJugador;
     private javax.swing.JSplitPane DivideEquipos;
     private javax.swing.JPanel Equipos;
     private javax.swing.JPanel Inscripciones;
     private javax.swing.JLabel LblBuscarEquipos;
+    private javax.swing.JPanel PanelBotonesJugadores;
     private javax.swing.JPanel PanelBuscarEquipos;
     private javax.swing.JTable TablaEquipos;
     private javax.swing.JTable TablaJugadores;
