@@ -28,8 +28,54 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jTabbedPane1 = new javax.swing.JTabbedPane();
+        Equipos = new javax.swing.JPanel();
+        Torneos = new javax.swing.JPanel();
+        Inscripciones = new javax.swing.JPanel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 650));
+
+        javax.swing.GroupLayout EquiposLayout = new javax.swing.GroupLayout(Equipos);
+        Equipos.setLayout(EquiposLayout);
+        EquiposLayout.setHorizontalGroup(
+            EquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        EquiposLayout.setVerticalGroup(
+            EquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 265, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Equipos", Equipos);
+
+        javax.swing.GroupLayout TorneosLayout = new javax.swing.GroupLayout(Torneos);
+        Torneos.setLayout(TorneosLayout);
+        TorneosLayout.setHorizontalGroup(
+            TorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        TorneosLayout.setVerticalGroup(
+            TorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 265, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Torneos", Torneos);
+
+        javax.swing.GroupLayout InscripcionesLayout = new javax.swing.GroupLayout(Inscripciones);
+        Inscripciones.setLayout(InscripcionesLayout);
+        InscripcionesLayout.setHorizontalGroup(
+            InscripcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        InscripcionesLayout.setVerticalGroup(
+            InscripcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 265, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Inscripciones", Inscripciones);
+
+        getContentPane().add(jTabbedPane1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -60,5 +106,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel Equipos;
+    private javax.swing.JPanel Inscripciones;
+    private javax.swing.JPanel Torneos;
+    private javax.swing.JTabbedPane jTabbedPane1;
     // End of variables declaration//GEN-END:variables
 }
