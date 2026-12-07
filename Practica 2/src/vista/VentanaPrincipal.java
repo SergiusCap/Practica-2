@@ -43,6 +43,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         BtnEditarJugador = new javax.swing.JButton();
         BtnQuitarJugador = new javax.swing.JButton();
         Torneos = new javax.swing.JPanel();
+        PanelBuscarTorneos = new javax.swing.JPanel();
+        LblBuscarTorneos = new javax.swing.JLabel();
+        TxtBuscarTorneos = new javax.swing.JTextField();
+        ScrollTorneos = new javax.swing.JScrollPane();
+        TablaTorneos = new javax.swing.JTable();
         Inscripciones = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -115,16 +120,35 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Equipos", Equipos);
 
-        javax.swing.GroupLayout TorneosLayout = new javax.swing.GroupLayout(Torneos);
-        Torneos.setLayout(TorneosLayout);
-        TorneosLayout.setHorizontalGroup(
-            TorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        TorneosLayout.setVerticalGroup(
-            TorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 265, Short.MAX_VALUE)
-        );
+        Torneos.setLayout(new java.awt.BorderLayout());
+
+        PanelBuscarTorneos.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        LblBuscarTorneos.setText("Buscar:");
+        PanelBuscarTorneos.add(LblBuscarTorneos);
+
+        TxtBuscarTorneos.setColumns(20);
+        PanelBuscarTorneos.add(TxtBuscarTorneos);
+
+        Torneos.add(PanelBuscarTorneos, java.awt.BorderLayout.NORTH);
+
+        TablaTorneos.setAutoCreateRowSorter(true);
+        TablaTorneos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        TablaTorneos.setRowHeight(26);
+        TablaTorneos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        ScrollTorneos.setViewportView(TablaTorneos);
+
+        Torneos.add(ScrollTorneos, java.awt.BorderLayout.CENTER);
 
         jTabbedPane1.addTab("Torneos", Torneos);
 
@@ -183,12 +207,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel Equipos;
     private javax.swing.JPanel Inscripciones;
     private javax.swing.JLabel LblBuscarEquipos;
+    private javax.swing.JLabel LblBuscarTorneos;
     private javax.swing.JPanel PanelBotonesJugadores;
     private javax.swing.JPanel PanelBuscarEquipos;
+    private javax.swing.JPanel PanelBuscarTorneos;
+    private javax.swing.JScrollPane ScrollTorneos;
     private javax.swing.JTable TablaEquipos;
     private javax.swing.JTable TablaJugadores;
+    private javax.swing.JTable TablaTorneos;
     private javax.swing.JPanel Torneos;
     private javax.swing.JTextField TxtBuscarEquipos;
+    private javax.swing.JTextField TxtBuscarTorneos;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
