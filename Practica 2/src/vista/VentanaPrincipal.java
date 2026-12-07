@@ -9,6 +9,8 @@ import datos.InscripcionDAO;
 import datos.JugadorDAO;
 import datos.TorneoDAO;
 import java.util.ArrayList;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  *
@@ -34,6 +36,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal() {
         initComponents();
         configurarTablas();
+        configurarBuscadores();
         setLocationRelativeTo(null);
     }
 
@@ -53,6 +56,32 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 cargarJugadoresDelEquipoSeleccionado();
             }
         });
+    }
+
+    private void configurarBuscadores() {
+        TxtBuscarEquipos.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent evento) {
+                buscarEquipos();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent evento) {
+                buscarEquipos();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent evento) {
+                buscarEquipos();
+            }
+        });
+    }
+
+    private void buscarEquipos() {
+        String texto = TxtBuscarEquipos.getText().trim();
+        TablaEquipos.clearSelection();
+        modeloEquipos.setEquipos(texto.isEmpty()
+                ? daoEquipos.listar() : daoEquipos.buscar(texto));
     }
 
     private void cargarJugadoresDelEquipoSeleccionado() {
