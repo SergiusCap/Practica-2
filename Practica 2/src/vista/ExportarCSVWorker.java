@@ -1,0 +1,57 @@
+package vista;
+
+import java.awt.Component;
+import java.io.File;
+import java.nio.file.Files;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
+import javax.swing.table.TableModel;
+
+public class ExportarCSVWorker extends SwingWorker<Void, Void> {
+
+    private final String texto;
+    private final File archivo;
+    private final Component padre;
+
+    public ExportarCSVWorker(TableModel modelo, File archivo, Component padre) {
+        this.archivo = archivo;
+        this.padre = padre;
+
+        StringBuilder sb = new StringBuilder();
+        for (int c = 0; c < modelo.getColumnCount(); c++) {
+            if (c > 0) {
+                sb.append(";");
+            }
+            sb.append(modelo.getColumnName(c));
+        }
+        sb.append("\n");
+        for (int f = 0; f < modelo.getRowCount(); f++) {
+            for (int c = 0; c < modelo.getColumnCount(); c++) {
+                if (c > 0) {
+                    sb.append(";");
+                }
+                Object valor = modelo.getValueAt(f, c);
+                sb.append(valor != null ? valor : "");
+            }
+            sb.append("\n");
+        }
+        this.texto = sb.toString();
+    }
+
+    @Override
+    protected Void doInBackground() throws Exception {
+        Files.writeString(archivo.toPath(), texto);
+        return null;
+    }
+
+    @Override
+    protected void done() {
+        try {
+            get();
+            JOptionPane.showMessageDialog(padre, "Exportado a " + archivo.getName());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(padre, "Error al exportar: " + e.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+}
