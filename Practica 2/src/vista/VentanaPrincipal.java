@@ -30,22 +30,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jTabbedPane1 = new javax.swing.JTabbedPane();
         Equipos = new javax.swing.JPanel();
+        DivideEquipos = new javax.swing.JSplitPane();
         Torneos = new javax.swing.JPanel();
         Inscripciones = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 650));
 
-        javax.swing.GroupLayout EquiposLayout = new javax.swing.GroupLayout(Equipos);
-        Equipos.setLayout(EquiposLayout);
-        EquiposLayout.setHorizontalGroup(
-            EquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        EquiposLayout.setVerticalGroup(
-            EquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 265, Short.MAX_VALUE)
-        );
+        Equipos.setLayout(new java.awt.BorderLayout());
+
+        DivideEquipos.setDividerSize(8);
+        DivideEquipos.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
+        DivideEquipos.setResizeWeight(0.5);
+        Equipos.add(DivideEquipos, java.awt.BorderLayout.CENTER);
 
         jTabbedPane1.addTab("Equipos", Equipos);
 
@@ -106,6 +103,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JSplitPane DivideEquipos;
     private javax.swing.JPanel Equipos;
     private javax.swing.JPanel Inscripciones;
     private javax.swing.JPanel Torneos;
