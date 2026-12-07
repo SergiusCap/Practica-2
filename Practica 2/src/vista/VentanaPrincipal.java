@@ -57,9 +57,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         LblTotalInscripciones = new javax.swing.JLabel();
         BarraMenu = new javax.swing.JMenuBar();
         MenuArchivo = new javax.swing.JMenu();
+        ItemExportarCSV = new javax.swing.JMenuItem();
+        ItemSalir = new javax.swing.JMenuItem();
         MenuEdicion = new javax.swing.JMenu();
+        ItemNuevo = new javax.swing.JMenuItem();
+        ItemEditar = new javax.swing.JMenuItem();
+        ItemEliminar = new javax.swing.JMenuItem();
+        ItemCatalogos = new javax.swing.JMenuItem();
         MenuVer = new javax.swing.JMenu();
+        ItemTemaClaro = new javax.swing.JMenuItem();
+        ItemTemaOscuro = new javax.swing.JMenuItem();
         MenuAyuda = new javax.swing.JMenu();
+        ItemAcercaDe = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 650));
@@ -199,15 +208,50 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         getContentPane().add(PanelEstadisticas, java.awt.BorderLayout.SOUTH);
 
         MenuArchivo.setText("Archivo");
+
+        ItemExportarCSV.setText("Exportar CSV");
+        MenuArchivo.add(ItemExportarCSV);
+
+        ItemSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        ItemSalir.setText("Salir");
+        MenuArchivo.add(ItemSalir);
+
         BarraMenu.add(MenuArchivo);
 
         MenuEdicion.setText("Edición");
+
+        ItemNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        ItemNuevo.setText("Nuevo");
+        MenuEdicion.add(ItemNuevo);
+
+        ItemEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        ItemEditar.setText("Editar");
+        MenuEdicion.add(ItemEditar);
+
+        ItemEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
+        ItemEliminar.setText("Eliminar");
+        MenuEdicion.add(ItemEliminar);
+
+        ItemCatalogos.setText("Catálogos");
+        MenuEdicion.add(ItemCatalogos);
+
         BarraMenu.add(MenuEdicion);
 
         MenuVer.setText("Ver");
+
+        ItemTemaClaro.setText("Tema claro");
+        MenuVer.add(ItemTemaClaro);
+
+        ItemTemaOscuro.setText("Tema oscuro");
+        MenuVer.add(ItemTemaOscuro);
+
         BarraMenu.add(MenuVer);
 
         MenuAyuda.setText("Ayuda");
+
+        ItemAcercaDe.setText("Acerca de");
+        MenuAyuda.add(ItemAcercaDe);
+
         BarraMenu.add(MenuAyuda);
 
         setJMenuBar(BarraMenu);
@@ -252,6 +296,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JSplitPane DivideEquipos;
     private javax.swing.JPanel Equipos;
     private javax.swing.JPanel Inscripciones;
+    private javax.swing.JMenuItem ItemAcercaDe;
+    private javax.swing.JMenuItem ItemCatalogos;
+    private javax.swing.JMenuItem ItemEditar;
+    private javax.swing.JMenuItem ItemEliminar;
+    private javax.swing.JMenuItem ItemExportarCSV;
+    private javax.swing.JMenuItem ItemNuevo;
+    private javax.swing.JMenuItem ItemSalir;
+    private javax.swing.JMenuItem ItemTemaClaro;
+    private javax.swing.JMenuItem ItemTemaOscuro;
     private javax.swing.JLabel LblBuscarEquipos;
     private javax.swing.JLabel LblBuscarTorneos;
     private javax.swing.JLabel LblTotalEquipos;
