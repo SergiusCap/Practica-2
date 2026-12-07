@@ -75,6 +75,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 buscarEquipos();
             }
         });
+
+        TxtBuscarTorneos.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent evento) {
+                buscarTorneos();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent evento) {
+                buscarTorneos();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent evento) {
+                buscarTorneos();
+            }
+        });
     }
 
     private void buscarEquipos() {
@@ -82,6 +99,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaEquipos.clearSelection();
         modeloEquipos.setEquipos(texto.isEmpty()
                 ? daoEquipos.listar() : daoEquipos.buscar(texto));
+    }
+
+    private void buscarTorneos() {
+        String texto = TxtBuscarTorneos.getText().trim();
+        TablaTorneos.clearSelection();
+        modeloTorneos.setTorneos(texto.isEmpty()
+                ? daoTorneos.listar() : daoTorneos.buscar(texto));
     }
 
     private void cargarJugadoresDelEquipoSeleccionado() {
