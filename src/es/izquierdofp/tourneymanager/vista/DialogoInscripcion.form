@@ -112,8 +112,9 @@
     </Component>
     <Component class="javax.swing.JSpinner" name="SpnPosicion">
       <Properties>
+        <Property name="enabled" type="boolean" value="false" />
         <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor">
-          <SpinnerModel initial="1" minimum="1" numberType="java.lang.Integer" stepSize="1" type="number" />
+          <SpinnerModel initial="1" maximum="16" minimum="1" numberType="java.lang.Integer" stepSize="1" type="number" />
         </Property>
         <Property name="editor" type="javax.swing.JComponent" editor="org.netbeans.modules.form.editors.SpinnerEditorEditor">
           <SpinnerEditor format="0" type="3" />
@@ -125,17 +126,26 @@
         <Property name="selected" type="boolean" value="true" />
         <Property name="text" type="java.lang.String" value="Sin jugar" />
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ChkSinJugarActionPerformed" />
+      </Events>
     </Component>
     <Component class="javax.swing.JSeparator" name="SeparadorBotones" />
     <Component class="javax.swing.JButton" name="BtnCancelar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Cancelar" />
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnCancelarActionPerformed" />
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="BtnGuardar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Guardar" />
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnGuardarActionPerformed" />
+      </Events>
     </Component>
   </SubComponents>
 </Form>
