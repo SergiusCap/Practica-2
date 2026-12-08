@@ -478,6 +478,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         MenuAyuda.setText("Ayuda");
 
         ItemAcercaDe.setText("Acerca de");
+        ItemAcercaDe.addActionListener(this::ItemAcercaDeActionPerformed);
         MenuAyuda.add(ItemAcercaDe);
 
         BarraMenu.add(MenuAyuda);
@@ -518,6 +519,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void ItemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemSalirActionPerformed
         System.exit(0);
     }//GEN-LAST:event_ItemSalirActionPerformed
+
+    private void ItemAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemAcercaDeActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "TourneyManager\nVersión 1.0\n\n"
+                + "Gestor de torneos de eSports.\n\n"
+                + "2º DAM — Izquierdo FP\nCurso 2026/2027",
+                "Acerca de", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_ItemAcercaDeActionPerformed
 
     /**
      * @param args the command line arguments
