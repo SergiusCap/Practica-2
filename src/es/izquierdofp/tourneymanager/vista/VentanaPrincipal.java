@@ -439,6 +439,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         ItemSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         ItemSalir.setText("Salir");
+        ItemSalir.addActionListener(this::ItemSalirActionPerformed);
         MenuArchivo.add(ItemSalir);
 
         BarraMenu.add(MenuArchivo);
@@ -513,6 +514,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     "Cambiar tema", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_ItemTemaOscuroActionPerformed
+
+    private void ItemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_ItemSalirActionPerformed
 
     /**
      * @param args the command line arguments
