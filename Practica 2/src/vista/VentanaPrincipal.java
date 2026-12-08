@@ -9,8 +9,11 @@ import datos.InscripcionDAO;
 import datos.JugadorDAO;
 import datos.TorneoDAO;
 import java.util.ArrayList;
+import javax.swing.JTable;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 
 /**
  *
@@ -107,6 +110,31 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaTorneos.clearSelection();
         modeloTorneos.setTorneos(texto.isEmpty()
                 ? daoTorneos.listar() : daoTorneos.buscar(texto));
+    }
+
+    private JTable obtenerTablaActiva() {
+        return switch (jTabbedPane1.getSelectedIndex()) {
+            case 0 -> TablaEquipos;
+            case 1 -> TablaTorneos;
+            case 2 -> TablaInscripciones;
+            default -> throw new IllegalStateException("No hay ninguna pestaña seleccionada.");
+        };
+    }
+
+    private TableModel obtenerDatosParaCSV() {
+        JTable tabla = obtenerTablaActiva();
+        String[] columnas = new String[tabla.getColumnCount()];
+        Object[][] datos = new Object[tabla.getRowCount()][tabla.getColumnCount()];
+
+        for (int columna = 0; columna < tabla.getColumnCount(); columna++) {
+            columnas[columna] = tabla.getColumnName(columna);
+        }
+        for (int fila = 0; fila < tabla.getRowCount(); fila++) {
+            for (int columna = 0; columna < tabla.getColumnCount(); columna++) {
+                datos[fila][columna] = tabla.getValueAt(fila, columna);
+            }
+        }
+        return new DefaultTableModel(datos, columnas);
     }
 
     private void actualizarEstadisticas() {
