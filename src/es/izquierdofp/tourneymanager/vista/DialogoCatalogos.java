@@ -1,7 +1,9 @@
 package es.izquierdofp.tourneymanager.vista;
 
 import es.izquierdofp.tourneymanager.datos.JuegoDAO;
+import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import es.izquierdofp.tourneymanager.datos.RolDAO;
+import es.izquierdofp.tourneymanager.datos.TorneoDAO;
 import es.izquierdofp.tourneymanager.modelo.Juego;
 import es.izquierdofp.tourneymanager.modelo.Rol;
 import javax.swing.DefaultListCellRenderer;
@@ -155,6 +157,59 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         }
     }
 
+    private void eliminarJuego(int id) {
+        for (es.izquierdofp.tourneymanager.modelo.Torneo torneo : new TorneoDAO().listar()) {
+            if (torneo.getJuegoId() == id) {
+                throw new IllegalArgumentException("No se puede eliminar el juego porque está utilizado por un torneo.");
+            }
+        }
+        if (!juegoDAO.eliminar(id)) {
+            throw new IllegalStateException("No se pudo eliminar el juego. Puede que ya no exista o esté en uso.");
+        }
+        cargarJuegos();
+    }
+
+    private void eliminarRol(int id) {
+        for (es.izquierdofp.tourneymanager.modelo.Jugador jugador : new JugadorDAO().listar()) {
+            if (jugador.getRolId() == id) {
+                throw new IllegalArgumentException("No se puede eliminar el rol porque está utilizado por un jugador.");
+            }
+        }
+        if (!rolDAO.eliminar(id)) {
+            throw new IllegalStateException("No se pudo eliminar el rol. Puede que ya no exista o esté en uso.");
+        }
+        cargarRoles();
+    }
+
+    private void gestionarEliminacion(boolean esJuego) {
+        Juego juego = ListaJuegos.getSelectedValue();
+        Rol rol = ListaRoles.getSelectedValue();
+        if (esJuego ? juego == null : rol == null) {
+            JOptionPane.showMessageDialog(this, esJuego ? "Selecciona un juego." : "Selecciona un rol.",
+                    "Gestión de catálogos", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        String nombre = esJuego ? juego.getNombre() : rol.getNombre();
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Quieres eliminar " + (esJuego ? "el juego" : "el rol") + " «" + nombre + "»?",
+                "Confirmar eliminación", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            if (esJuego) {
+                eliminarJuego(juego.getId());
+            } else {
+                eliminarRol(rol.getId());
+            }
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Gestión de catálogos", JOptionPane.ERROR_MESSAGE);
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo eliminar el valor. Inténtalo de nuevo.",
+                    "Gestión de catálogos", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -192,6 +247,7 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         BtnRenombrarJuego.setText("Renombrar");
         BtnRenombrarJuego.addActionListener(this::BtnRenombrarJuegoActionPerformed);
         BtnEliminarJuego.setText("Eliminar");
+        BtnEliminarJuego.addActionListener(this::BtnEliminarJuegoActionPerformed);
 
         javax.swing.GroupLayout layoutJuegos = new javax.swing.GroupLayout(PanelJuegos);
         PanelJuegos.setLayout(layoutJuegos);
@@ -232,6 +288,7 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         BtnRenombrarRol.setText("Renombrar");
         BtnRenombrarRol.addActionListener(this::BtnRenombrarRolActionPerformed);
         BtnEliminarRol.setText("Eliminar");
+        BtnEliminarRol.addActionListener(this::BtnEliminarRolActionPerformed);
 
         javax.swing.GroupLayout layoutRoles = new javax.swing.GroupLayout(PanelRoles);
         PanelRoles.setLayout(layoutRoles);
@@ -319,6 +376,14 @@ public class DialogoCatalogos extends javax.swing.JDialog {
     private void BtnCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCerrarActionPerformed
         dispose();
     }//GEN-LAST:event_BtnCerrarActionPerformed
+
+    private void BtnEliminarJuegoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEliminarJuegoActionPerformed
+        gestionarEliminacion(true);
+    }//GEN-LAST:event_BtnEliminarJuegoActionPerformed
+
+    private void BtnEliminarRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEliminarRolActionPerformed
+        gestionarEliminacion(false);
+    }//GEN-LAST:event_BtnEliminarRolActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelJuegos;

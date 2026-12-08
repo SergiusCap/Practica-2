@@ -60,6 +60,12 @@ public class DialogoJugador extends javax.swing.JDialog {
             }
         }
         setLocationRelativeTo(parent);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                cargarRoles();
+            }
+        });
     }
 
     public boolean isGuardado() {
@@ -139,11 +145,17 @@ public class DialogoJugador extends javax.swing.JDialog {
             etiqueta.setText(rol == null ? "" : rol.getNombre());
             return etiqueta;
         });
+        Rol seleccionado = (Rol) CmbRol.getSelectedItem();
+        Integer idSeleccionado = seleccionado == null ? null : seleccionado.getId();
         CmbRol.removeAllItems();
+        int indiceSeleccionado = -1;
         for (Rol rol : new RolDAO().listar()) {
             CmbRol.addItem(rol);
+            if (idSeleccionado != null && rol.getId() == idSeleccionado) {
+                indiceSeleccionado = CmbRol.getItemCount() - 1;
+            }
         }
-        CmbRol.setSelectedIndex(-1);
+        CmbRol.setSelectedIndex(indiceSeleccionado);
     }
 
     @SuppressWarnings("unchecked")

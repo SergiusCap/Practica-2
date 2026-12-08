@@ -56,6 +56,12 @@ public class DialogoTorneo extends javax.swing.JDialog {
                 javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0),
                 javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
         setLocationRelativeTo(parent);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                cargarJuegos();
+            }
+        });
     }
 
     public boolean isGuardado() {
@@ -67,10 +73,17 @@ public class DialogoTorneo extends javax.swing.JDialog {
     }
 
     private void cargarJuegos() {
+        Juego seleccionado = (Juego) CmbJuego.getSelectedItem();
+        Integer idSeleccionado = seleccionado == null ? null : seleccionado.getId();
+        CmbJuego.removeAllItems();
+        int indiceSeleccionado = -1;
         for (Juego juego : new JuegoDAO().listar()) {
             CmbJuego.addItem(juego);
+            if (idSeleccionado != null && juego.getId() == idSeleccionado) {
+                indiceSeleccionado = CmbJuego.getItemCount() - 1;
+            }
         }
-        CmbJuego.setSelectedIndex(-1);
+        CmbJuego.setSelectedIndex(indiceSeleccionado);
     }
 
     private double leerPremio() throws ParseException {
