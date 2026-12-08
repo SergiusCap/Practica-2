@@ -37,6 +37,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         initComponents();
         configurarTablas();
         configurarBuscadores();
+        actualizarEstadisticas();
         setLocationRelativeTo(null);
     }
 
@@ -106,6 +107,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaTorneos.clearSelection();
         modeloTorneos.setTorneos(texto.isEmpty()
                 ? daoTorneos.listar() : daoTorneos.buscar(texto));
+    }
+
+    private void actualizarEstadisticas() {
+        LblTotalEquipos.setText("Equipos: " + daoEquipos.listar().size());
+        LblTotalTorneos.setText("Torneos: " + daoTorneos.listar().size());
+        LblTotalInscripciones.setText("Inscripciones: " + daoInscripciones.listar().size());
     }
 
     private void cargarJugadoresDelEquipoSeleccionado() {
