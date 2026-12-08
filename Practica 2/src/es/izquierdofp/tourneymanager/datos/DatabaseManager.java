@@ -82,12 +82,13 @@ public class DatabaseManager {
        
        
         try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
-             es.izquierdofp.tourneymanager.datos.DatosdePrueba.cargarSiVacia();
+            
             for (String sentencia : sql.split(";")) {
                 if (!sentencia.isBlank()) {
                     stmt.execute(sentencia);
                 }
-            }
+            } 
+            es.izquierdofp.tourneymanager.datos.DatosdePrueba.cargarSiVacia();
         } catch (SQLException e) {
             System.err.println("Error al inicializar BD: " + e.getMessage());
         }
