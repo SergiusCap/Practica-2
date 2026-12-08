@@ -16,12 +16,16 @@ import es.izquierdofp.tourneymanager.datos.EquipoDAO;
 import es.izquierdofp.tourneymanager.datos.InscripcionDAO;
 import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.JViewport;
+import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -53,6 +57,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal() {
         initComponents();
         configurarTablas();
+        configurarMenuContextual();
         configurarBuscadores();
         configurarSelectorCSV();
         actualizarEstadisticas();
@@ -75,6 +80,62 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 cargarJugadoresDelEquipoSeleccionado();
             }
         });
+    }
+
+    private void configurarMenuContextual() {
+        MouseAdapter seleccionContextual = new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent evento) {
+                seleccionarFilaContextual(evento);
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent evento) {
+                seleccionarFilaContextual(evento);
+            }
+        };
+
+        for (JTable tabla : new JTable[]{TablaEquipos, TablaJugadores, TablaTorneos, TablaInscripciones}) {
+            tabla.addMouseListener(seleccionContextual);
+            if (tabla.getParent() instanceof JViewport viewport) {
+                viewport.addMouseListener(seleccionContextual);
+            }
+        }
+        PopupEditar.setEnabled(false);
+        PopupEliminar.setEnabled(false);
+    }
+
+    private void seleccionarFilaContextual(MouseEvent evento) {
+        if (!evento.isPopupTrigger() && !SwingUtilities.isRightMouseButton(evento)) {
+            return;
+        }
+
+        JTable tabla;
+        if (evento.getSource() instanceof JTable tablaPulsada) {
+            tabla = tablaPulsada;
+        } else {
+            tabla = (JTable) ((JViewport) evento.getSource()).getView();
+        }
+        int filaVista = tabla.rowAtPoint(SwingUtilities.convertPoint(
+                evento.getComponent(), evento.getPoint(), tabla));
+        if (filaVista >= 0) {
+            tabla.setRowSelectionInterval(filaVista, filaVista);
+        } else {
+            tabla.clearSelection();
+        }
+
+        PopupTablas.setInvoker(tabla);
+        boolean hayFila = obtenerFilaModeloContextual() >= 0;
+        PopupEditar.setEnabled(hayFila);
+        PopupEliminar.setEnabled(hayFila);
+    }
+
+    private int obtenerFilaModeloContextual() {
+        if (!(PopupTablas.getInvoker() instanceof JTable tabla)) {
+            return -1;
+        }
+        int filaVista = tabla.getSelectedRow();
+        return filaVista < 0 ? -1 : tabla.convertRowIndexToModel(filaVista);
     }
 
     private void configurarBuscadores() {
