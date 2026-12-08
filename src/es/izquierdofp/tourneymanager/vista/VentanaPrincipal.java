@@ -655,6 +655,30 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_ItemAcercaDeActionPerformed
 
     private void ItemNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemNuevoActionPerformed
+        boolean guardado;
+        switch (jTabbedPane1.getSelectedIndex()) {
+            case 0 -> {
+                DialogoEquipo dialogo = new DialogoEquipo(this, true);
+                dialogo.setVisible(true);
+                guardado = dialogo.isGuardado();
+            }
+            case 1 -> {
+                DialogoTorneo dialogo = new DialogoTorneo(this, true);
+                dialogo.setVisible(true);
+                guardado = dialogo.isGuardado();
+            }
+            case 2 -> {
+                DialogoInscripcion dialogo = new DialogoInscripcion(this, true);
+                dialogo.setVisible(true);
+                guardado = dialogo.isGuardado();
+            }
+            default -> {
+                return;
+            }
+        }
+        if (guardado) {
+            actualizarDatos();
+        }
     }//GEN-LAST:event_ItemNuevoActionPerformed
 
     private void ItemEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemEditarActionPerformed
