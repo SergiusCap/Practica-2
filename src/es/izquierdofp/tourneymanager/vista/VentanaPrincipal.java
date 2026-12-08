@@ -19,6 +19,8 @@ import es.izquierdofp.tourneymanager.datos.InscripcionDAO;
 import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import es.izquierdofp.tourneymanager.datos.TorneoDAO;
 import es.izquierdofp.tourneymanager.modelo.Equipo;
+import es.izquierdofp.tourneymanager.modelo.Inscripcion;
+import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.modelo.Torneo;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -26,6 +28,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
@@ -106,6 +109,124 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         int filaVista = TablaEquipos.getSelectedRow();
         return filaVista < 0 ? null
                 : modeloEquipos.getEquipo(TablaEquipos.convertRowIndexToModel(filaVista));
+    }
+
+    private int obtenerFilaSeleccionada(JTable tabla) {
+        int filaVista = tabla == null ? -1 : tabla.getSelectedRow();
+        if (filaVista < 0) {
+            JOptionPane.showMessageDialog(this, "Selecciona una fila para realizar esta operación.",
+                    "TourneyManager", JOptionPane.WARNING_MESSAGE);
+            return -1;
+        }
+        return tabla.convertRowIndexToModel(filaVista);
+    }
+
+    private JTable obtenerTablaContextual() {
+        if (PopupTablas.getInvoker() instanceof JTable tabla
+                && (tabla == TablaEquipos || tabla == TablaTorneos
+                || tabla == TablaInscripciones || tabla == TablaJugadores)
+                && obtenerFilaModeloContextual() >= 0) {
+            return tabla;
+        }
+        return null;
+    }
+
+    private void editarRegistro(JTable tabla) {
+        int fila = obtenerFilaSeleccionada(tabla);
+        if (fila < 0) {
+            return;
+        }
+        boolean guardado = false;
+        if (tabla == TablaEquipos) {
+            DialogoEquipo dialogo = new DialogoEquipo(this, true, modeloEquipos.getEquipo(fila));
+            dialogo.setVisible(true);
+            guardado = dialogo.isGuardado();
+        } else if (tabla == TablaTorneos) {
+            DialogoTorneo dialogo = new DialogoTorneo(this, true, modeloTorneos.getTorneo(fila));
+            dialogo.setVisible(true);
+            guardado = dialogo.isGuardado();
+        } else if (tabla == TablaInscripciones) {
+            DialogoInscripcion dialogo = new DialogoInscripcion(this, true,
+                    modeloInscripciones.getInscripcion(fila));
+            dialogo.setVisible(true);
+            guardado = dialogo.isGuardado();
+        } else if (tabla == TablaJugadores) {
+            Jugador jugador = modeloJugadores.getJugador(fila);
+            Equipo equipo = daoEquipos.obtener(jugador.getEquipoId());
+            if (equipo == null) {
+                JOptionPane.showMessageDialog(this, "El equipo del jugador ya no existe.",
+                        "Gestión de jugadores", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            DialogoJugador dialogo = new DialogoJugador(this, true, equipo, jugador);
+            dialogo.setVisible(true);
+            guardado = dialogo.isGuardado();
+        }
+        if (guardado) {
+            actualizarDatos();
+        }
+    }
+
+    private void eliminarRegistro(JTable tabla) {
+        int fila = obtenerFilaSeleccionada(tabla);
+        if (fila < 0) {
+            return;
+        }
+        String mensaje;
+        BooleanSupplier eliminar;
+        if (tabla == TablaEquipos) {
+            Equipo equipo = modeloEquipos.getEquipo(fila);
+            mensaje = "¿Quieres eliminar el equipo «" + equipo.getNombre()
+                    + "»?\n\nTambién se eliminarán sus jugadores e inscripciones asociados.";
+            eliminar = () -> daoEquipos.eliminar(equipo.getId());
+        } else if (tabla == TablaTorneos) {
+            Torneo torneo = modeloTorneos.getTorneo(fila);
+            mensaje = "¿Quieres eliminar el torneo «" + torneo.getNombre()
+                    + "»?\n\nTambién se eliminarán sus inscripciones asociadas.";
+            eliminar = () -> daoTorneos.eliminar(torneo.getId());
+        } else if (tabla == TablaInscripciones) {
+            Inscripcion inscripcion = modeloInscripciones.getInscripcion(fila);
+            mensaje = "¿Quieres eliminar la inscripción del equipo «"
+                    + modeloInscripciones.getValueAt(fila, 1) + "» en el torneo «"
+                    + modeloInscripciones.getValueAt(fila, 2) + "»?";
+            eliminar = () -> daoInscripciones.eliminar(inscripcion.getId());
+        } else if (tabla == TablaJugadores) {
+            Jugador jugador = modeloJugadores.getJugador(fila);
+            mensaje = "¿Quieres eliminar el jugador «" + jugador.getNick() + "»?";
+            eliminar = () -> daoJugadores.eliminar(jugador.getId());
+        } else {
+            return;
+        }
+        int respuesta = JOptionPane.showConfirmDialog(this, mensaje, "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            if (eliminar.getAsBoolean()) {
+                actualizarDatos();
+            } else {
+                JOptionPane.showMessageDialog(this, "No se pudo eliminar el registro. Puede que ya no exista o esté en uso.",
+                        "TourneyManager", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo eliminar el registro. Inténtalo de nuevo.",
+                    "TourneyManager", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void anadirJugador() {
+        Equipo equipo = obtenerEquipoSeleccionado();
+        if (equipo == null) {
+            JOptionPane.showMessageDialog(this, "Selecciona un equipo para añadir un jugador.",
+                    "Gestión de jugadores", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        DialogoJugador dialogo = new DialogoJugador(this, true, equipo);
+        dialogo.setVisible(true);
+        if (dialogo.isGuardado()) {
+            actualizarDatos();
+        }
     }
 
     private void actualizarDatos() {
@@ -682,27 +803,37 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_ItemNuevoActionPerformed
 
     private void ItemEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemEditarActionPerformed
+        editarRegistro(obtenerTablaActiva());
     }//GEN-LAST:event_ItemEditarActionPerformed
 
     private void ItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemEliminarActionPerformed
+        eliminarRegistro(obtenerTablaActiva());
     }//GEN-LAST:event_ItemEliminarActionPerformed
 
     private void ItemCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemCatalogosActionPerformed
+        DialogoCatalogos dialogo = new DialogoCatalogos(this, true);
+        dialogo.setVisible(true);
+        actualizarDatos();
     }//GEN-LAST:event_ItemCatalogosActionPerformed
 
     private void PopupEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PopupEditarActionPerformed
+        editarRegistro(obtenerTablaContextual());
     }//GEN-LAST:event_PopupEditarActionPerformed
 
     private void PopupEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PopupEliminarActionPerformed
+        eliminarRegistro(obtenerTablaContextual());
     }//GEN-LAST:event_PopupEliminarActionPerformed
 
     private void BtnAñadirJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAñadirJugadorActionPerformed
+        anadirJugador();
     }//GEN-LAST:event_BtnAñadirJugadorActionPerformed
 
     private void BtnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditarJugadorActionPerformed
+        editarRegistro(TablaJugadores);
     }//GEN-LAST:event_BtnEditarJugadorActionPerformed
 
     private void BtnQuitarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnQuitarJugadorActionPerformed
+        eliminarRegistro(TablaJugadores);
     }//GEN-LAST:event_BtnQuitarJugadorActionPerformed
 
     /**
