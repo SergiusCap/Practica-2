@@ -1,9 +1,34 @@
 package es.izquierdofp.tourneymanager.vista;
 
+import es.izquierdofp.tourneymanager.datos.JuegoDAO;
+import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import es.izquierdofp.tourneymanager.modelo.Juego;
+import es.izquierdofp.tourneymanager.modelo.Torneo;
+import java.text.NumberFormat;
+import java.text.ParseException;
+import java.text.ParsePosition;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import javax.swing.JFormattedTextField;
+import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+
 public class DialogoTorneo extends javax.swing.JDialog {
 
+    private final TorneoDAO torneoDAO = new TorneoDAO();
+    private final boolean edicion;
+    private final int idOriginal;
+    private boolean guardado;
+    private Torneo torneoGuardado;
+
     public DialogoTorneo(java.awt.Frame parent, boolean modal) {
+        this(parent, modal, null);
+    }
+
+    public DialogoTorneo(java.awt.Frame parent, boolean modal, Torneo torneo) {
         super(parent, modal);
+        edicion = torneo != null;
+        idOriginal = edicion ? torneo.getId() : 0;
         initComponents();
         javax.swing.DefaultListCellRenderer renderizador = new javax.swing.DefaultListCellRenderer();
         CmbJuego.setRenderer((lista, juego, indice, seleccionado, foco) -> {
@@ -12,7 +37,94 @@ public class DialogoTorneo extends javax.swing.JDialog {
             etiqueta.setText(juego == null ? "" : juego.getNombre());
             return etiqueta;
         });
+        cargarJuegos();
+        ((JSpinner.NumberEditor) SpnPremio.getEditor()).getTextField()
+                .setFocusLostBehavior(JFormattedTextField.PERSIST);
+        if (edicion) {
+            TxtNombre.setText(torneo.getNombre());
+            TxtFecha.setText(torneo.getFecha());
+            SpnPremio.setValue(torneo.getPremio());
+            ChkOnline.setSelected(torneo.isOnline());
+            for (int indice = 0; indice < CmbJuego.getItemCount(); indice++) {
+                if (CmbJuego.getItemAt(indice).getId() == torneo.getJuegoId()) {
+                    CmbJuego.setSelectedIndex(indice);
+                    break;
+                }
+            }
+        }
+        getRootPane().registerKeyboardAction(this::BtnCancelarActionPerformed,
+                javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0),
+                javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
         setLocationRelativeTo(parent);
+    }
+
+    public boolean isGuardado() {
+        return guardado;
+    }
+
+    public Torneo getTorneoGuardado() {
+        return torneoGuardado;
+    }
+
+    private void cargarJuegos() {
+        for (Juego juego : new JuegoDAO().listar()) {
+            CmbJuego.addItem(juego);
+        }
+        CmbJuego.setSelectedIndex(-1);
+    }
+
+    private double leerPremio() throws ParseException {
+        JSpinner.NumberEditor editor = (JSpinner.NumberEditor) SpnPremio.getEditor();
+        String texto = editor.getTextField().getText().trim();
+        NumberFormat formato = editor.getFormat();
+        ParsePosition posicion = new ParsePosition(0);
+        Number numero = formato.parse(texto, posicion);
+        if (numero == null || posicion.getIndex() != texto.length()
+                || !Double.isFinite(numero.doubleValue()) || numero.doubleValue() < 0) {
+            throw new ParseException("El premio debe ser un número finito mayor o igual a 0.", 0);
+        }
+        double valorActual = ((Number) SpnPremio.getValue()).doubleValue();
+        if (Double.isFinite(valorActual) && valorActual >= 0
+                && texto.equals(formato.format(valorActual))) {
+            return valorActual;
+        }
+        SpnPremio.commitEdit();
+        double premio = ((Number) SpnPremio.getValue()).doubleValue();
+        if (!Double.isFinite(premio) || premio < 0) {
+            throw new ParseException("El premio debe ser un número finito mayor o igual a 0.", 0);
+        }
+        return premio;
+    }
+
+    private Torneo crearTorneoValidado() {
+        String nombre = TxtNombre.getText().trim();
+        if (nombre.isEmpty()) {
+            throw new IllegalArgumentException("Introduce el nombre del torneo.");
+        }
+        Juego juego = (Juego) CmbJuego.getSelectedItem();
+        if (juego == null) {
+            throw new IllegalArgumentException("Selecciona un juego para el torneo.");
+        }
+        String fecha = TxtFecha.getText().trim();
+        try {
+            if (!fecha.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) {
+                throw new DateTimeParseException("Formato incorrecto", fecha, 0);
+            }
+            LocalDate.parse(fecha);
+        } catch (DateTimeParseException ex) {
+            throw new IllegalArgumentException("Introduce una fecha real con formato AAAA-MM-DD.");
+        }
+        double premio;
+        try {
+            premio = leerPremio();
+        } catch (ParseException ex) {
+            throw new IllegalArgumentException("El premio debe ser un número finito mayor o igual a 0.");
+        }
+        return new Torneo(idOriginal, nombre, juego.getId(), fecha, premio, ChkOnline.isSelected());
+    }
+
+    private void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Gestión de torneos", JOptionPane.ERROR_MESSAGE);
     }
 
     @SuppressWarnings("unchecked")
@@ -49,7 +161,9 @@ public class DialogoTorneo extends javax.swing.JDialog {
         SpnPremio.setEditor(new javax.swing.JSpinner.NumberEditor(SpnPremio, "0.00"));
         ChkOnline.setText("Torneo online");
         BtnCancelar.setText("Cancelar");
+        BtnCancelar.addActionListener(this::BtnCancelarActionPerformed);
         BtnGuardar.setText("Guardar");
+        BtnGuardar.addActionListener(this::BtnGuardarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -107,6 +221,40 @@ public class DialogoTorneo extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BtnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGuardarActionPerformed
+        Torneo nuevo;
+        try {
+            nuevo = crearTorneoValidado();
+        } catch (IllegalArgumentException ex) {
+            mostrarError(ex.getMessage());
+            return;
+        }
+        try {
+            if (edicion) {
+                if (!torneoDAO.actualizar(nuevo)) {
+                    mostrarError("No se pudo actualizar el torneo. Comprueba los datos e inténtalo de nuevo.");
+                    return;
+                }
+            } else {
+                int id = torneoDAO.insertar(nuevo);
+                if (id <= 0) {
+                    mostrarError("No se pudo guardar el torneo. Comprueba los datos e inténtalo de nuevo.");
+                    return;
+                }
+                nuevo.setId(id);
+            }
+            torneoGuardado = nuevo;
+            guardado = true;
+            dispose();
+        } catch (RuntimeException ex) {
+            mostrarError("No se pudo guardar el torneo. Comprueba la conexión e inténtalo de nuevo.");
+        }
+    }//GEN-LAST:event_BtnGuardarActionPerformed
+
+    private void BtnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCancelarActionPerformed
+        dispose();
+    }//GEN-LAST:event_BtnCancelarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BtnCancelar;
