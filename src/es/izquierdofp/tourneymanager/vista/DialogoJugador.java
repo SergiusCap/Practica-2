@@ -1,11 +1,30 @@
 package es.izquierdofp.tourneymanager.vista;
 
+import es.izquierdofp.tourneymanager.datos.RolDAO;
+import es.izquierdofp.tourneymanager.modelo.Rol;
+
 public class DialogoJugador extends javax.swing.JDialog {
 
     public DialogoJugador(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        cargarRoles();
         setLocationRelativeTo(parent);
+    }
+
+    private void cargarRoles() {
+        javax.swing.DefaultListCellRenderer renderizador = new javax.swing.DefaultListCellRenderer();
+        CmbRol.setRenderer((lista, rol, indice, seleccionado, foco) -> {
+            javax.swing.JLabel etiqueta = (javax.swing.JLabel) renderizador
+                    .getListCellRendererComponent(lista, rol, indice, seleccionado, foco);
+            etiqueta.setText(rol == null ? "" : rol.getNombre());
+            return etiqueta;
+        });
+        CmbRol.removeAllItems();
+        for (Rol rol : new RolDAO().listar()) {
+            CmbRol.addItem(rol);
+        }
+        CmbRol.setSelectedIndex(-1);
     }
 
     @SuppressWarnings("unchecked")
