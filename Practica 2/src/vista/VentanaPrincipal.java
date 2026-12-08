@@ -8,10 +8,15 @@ import datos.EquipoDAO;
 import datos.InscripcionDAO;
 import datos.JugadorDAO;
 import datos.TorneoDAO;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Locale;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 
@@ -40,6 +45,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         initComponents();
         configurarTablas();
         configurarBuscadores();
+        configurarSelectorCSV();
         actualizarEstadisticas();
         setLocationRelativeTo(null);
     }
@@ -135,6 +141,39 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             }
         }
         return new DefaultTableModel(datos, columnas);
+    }
+
+    private void configurarSelectorCSV() {
+        SelectorCSV.setAcceptAllFileFilterUsed(false);
+        SelectorCSV.setFileFilter(new FileNameExtensionFilter("Archivos CSV (*.csv)", "csv"));
+    }
+
+    private File seleccionarArchivoCSV() {
+        if (SelectorCSV.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return null;
+        }
+
+        File archivo = SelectorCSV.getSelectedFile();
+        if (archivo == null) {
+            return null;
+        }
+        if (archivo.isDirectory()) {
+            JOptionPane.showMessageDialog(this, "Selecciona un archivo, no una carpeta.",
+                    "Exportar CSV", JOptionPane.ERROR_MESSAGE);
+            return null;
+        }
+        if (!archivo.getName().toLowerCase(Locale.ROOT).endsWith(".csv")) {
+            archivo = new File(archivo.getParentFile(), archivo.getName() + ".csv");
+        }
+        SelectorCSV.setSelectedFile(archivo);
+
+        if (archivo.exists() && JOptionPane.showConfirmDialog(this,
+                "El archivo ya existe. ¿Quieres sobrescribirlo?\n" + archivo.getAbsolutePath(),
+                "Exportar CSV", JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE) != JOptionPane.YES_OPTION) {
+            return null;
+        }
+        return archivo;
     }
 
     private void actualizarEstadisticas() {
