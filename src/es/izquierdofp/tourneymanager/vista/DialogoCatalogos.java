@@ -1,11 +1,62 @@
 package es.izquierdofp.tourneymanager.vista;
 
+import es.izquierdofp.tourneymanager.datos.JuegoDAO;
+import es.izquierdofp.tourneymanager.datos.RolDAO;
+import es.izquierdofp.tourneymanager.modelo.Juego;
+import es.izquierdofp.tourneymanager.modelo.Rol;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.DefaultListModel;
+
 public class DialogoCatalogos extends javax.swing.JDialog {
+
+    private final JuegoDAO juegoDAO = new JuegoDAO();
+    private final RolDAO rolDAO = new RolDAO();
+    private final DefaultListModel<Juego> modeloJuegos = new DefaultListModel<>();
+    private final DefaultListModel<Rol> modeloRoles = new DefaultListModel<>();
 
     public DialogoCatalogos(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        configurarListas();
+        cargarJuegos();
+        cargarRoles();
         setLocationRelativeTo(parent);
+    }
+
+    private void configurarListas() {
+        ListaJuegos.setModel(modeloJuegos);
+        ListaRoles.setModel(modeloRoles);
+        DefaultListCellRenderer renderizador = new DefaultListCellRenderer() {
+            @Override
+            public java.awt.Component getListCellRendererComponent(javax.swing.JList<?> lista,
+                    Object valor, int indice, boolean seleccionado, boolean foco) {
+                super.getListCellRendererComponent(lista, valor, indice, seleccionado, foco);
+                if (valor instanceof Juego juego) {
+                    setText(juego.getNombre());
+                } else if (valor instanceof Rol rol) {
+                    setText(rol.getNombre());
+                } else {
+                    setText("");
+                }
+                return this;
+            }
+        };
+        ListaJuegos.setCellRenderer(renderizador);
+        ListaRoles.setCellRenderer(renderizador);
+    }
+
+    private void cargarJuegos() {
+        modeloJuegos.clear();
+        for (Juego juego : juegoDAO.listar()) {
+            modeloJuegos.addElement(juego);
+        }
+    }
+
+    private void cargarRoles() {
+        modeloRoles.clear();
+        for (Rol rol : rolDAO.listar()) {
+            modeloRoles.addElement(rol);
+        }
     }
 
     @SuppressWarnings("unchecked")
