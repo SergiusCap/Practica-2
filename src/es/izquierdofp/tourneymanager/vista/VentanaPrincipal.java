@@ -4,6 +4,9 @@
  */
 package es.izquierdofp.tourneymanager.vista;
 
+import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 import es.izquierdofp.tourneymanager.vista.TorneosTableModel;
 import es.izquierdofp.tourneymanager.vista.JugadoresTableModel;
 import es.izquierdofp.tourneymanager.vista.InscripcionesTableModel;
@@ -462,9 +465,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         MenuVer.setText("Ver");
 
         ItemTemaClaro.setText("Tema claro");
+        ItemTemaClaro.addActionListener(this::ItemTemaClaroActionPerformed);
         MenuVer.add(ItemTemaClaro);
 
         ItemTemaOscuro.setText("Tema oscuro");
+        ItemTemaOscuro.addActionListener(this::ItemTemaOscuroActionPerformed);
         MenuVer.add(ItemTemaOscuro);
 
         BarraMenu.add(MenuVer);
@@ -489,26 +494,33 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         exportarCSV();
     }//GEN-LAST:event_ItemExportarCSVActionPerformed
 
+    private void ItemTemaClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemTemaClaroActionPerformed
+        if (FlatLightLaf.setup()) {
+            FlatLaf.updateUI();
+            SelectorCSV.updateUI();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se ha podido aplicar el tema claro.",
+                    "Cambiar tema", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_ItemTemaClaroActionPerformed
+
+    private void ItemTemaOscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemTemaOscuroActionPerformed
+        if (FlatDarkLaf.setup()) {
+            FlatLaf.updateUI();
+            SelectorCSV.updateUI();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se ha podido aplicar el tema oscuro.",
+                    "Cambiar tema", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_ItemTemaOscuroActionPerformed
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        if (!FlatLightLaf.setup()) {
+            logger.warning("No se ha podido aplicar el tema claro inicial.");
         }
-        //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
