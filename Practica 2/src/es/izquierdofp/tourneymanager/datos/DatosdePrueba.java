@@ -107,12 +107,12 @@ public class DatosdePrueba {
         Torneo t4 = new Torneo("Izquierdo Cup", fc.getId(), hoy.plusDays(30).toString(), 600, false);
         Torneo t5 = new Torneo("Fortnite Aragón", fortnite.getId(), hoy.plusDays(60).toString(), 1000, true);
         Torneo t6 = new Torneo("Valorant Winter", valorant.getId(), hoy.plusDays(90).toString(), 400, true);
-        torneoDAO.insertar(t1); // pasado
-        torneoDAO.insertar(t2); // pasado
-        torneoDAO.insertar(t3); // próximos 7 días
-        torneoDAO.insertar(t4); // futuro
-        torneoDAO.insertar(t5); // futuro
-        torneoDAO.insertar(t6); // futuro
+        torneoDAO.insertar(t1); 
+        torneoDAO.insertar(t2); 
+        torneoDAO.insertar(t3); 
+        torneoDAO.insertar(t4); 
+        torneoDAO.insertar(t5); 
+        torneoDAO.insertar(t6); 
 
        
         inscripcionDAO.insertar(new Inscripcion(e1.getId(), t1.getId(), 1));

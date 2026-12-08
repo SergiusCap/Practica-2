@@ -12,19 +12,22 @@ import java.sql.Statement;
 public class DatabaseManager {
 
    
-    private static final Path CARPETA = Paths.get(System.getProperty("user.home"), ".tourneymanager");
-    private static final String DB_URL = "jdbc:sqlite:" + CARPETA.resolve("tourneymanager.db");
+    private static Path CARPETA = Paths.get(System.getProperty("user.home"), ".tourneymanager");
+    private static  String DB_URL = "jdbc:sqlite:" + CARPETA.resolve("tourneymanager.db");
 
-    
+    public static void setRutaBD(String ruta){
+        CARPETA= Paths.get(ruta).getParent();
+        DB_URL = "jdbc:sqlite:"+ruta;
+    }
     public static Connection getConnection() throws SQLException {
         try {
-            Files.createDirectories(CARPETA); // si la carpeta no existe, SQLite no puede crear el .db
+            Files.createDirectories(CARPETA); 
         } catch (IOException e) {
             throw new SQLException("No se pudo crear la carpeta " + CARPETA, e);
         }
         Connection conn = DriverManager.getConnection(DB_URL);
         try (Statement s = conn.createStatement()) {
-            s.execute("PRAGMA foreign_keys = ON"); // se activa en CADA conexión
+            s.execute("PRAGMA foreign_keys = ON"); 
         }
         return conn;
     }

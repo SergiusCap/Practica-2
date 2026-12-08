@@ -27,7 +27,7 @@ public class RolDAO {
     }
 
    
-    public Rol obtenerPorId(int id) {
+    public Rol obtener(int id) {
         String sql = "SELECT * FROM rol WHERE id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
@@ -38,7 +38,15 @@ public class RolDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return null; 
     }
-
+public int contar() {
+    String sql = "SELECT COUNT(*) FROM rol";
+    try (Connection c = DatabaseManager.getConnection();
+         Statement s = c.createStatement();
+         ResultSet r = s.executeQuery(sql)) {
+        if (r.next()) return r.getInt(1);
+    } catch (SQLException e) { e.printStackTrace(); }
+    return 0;
+}
     
     public int insertar(Rol j) {
         String sql = "INSERT INTO rol(nombre) VALUES(?)";

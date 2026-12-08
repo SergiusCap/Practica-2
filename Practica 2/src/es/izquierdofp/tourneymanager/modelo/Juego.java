@@ -9,8 +9,8 @@ package es.izquierdofp.tourneymanager.modelo;
  * @author 2DAM
  */
 public class Juego {
-    protected int id;
-    protected String nombre;
+    private int id;
+    private String nombre;
 
     public Juego(int id, String nombre) {
         this.id = id;

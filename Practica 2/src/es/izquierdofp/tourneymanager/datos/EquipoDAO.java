@@ -27,7 +27,7 @@ public class EquipoDAO {
     }
 
     
-    public Equipo obtenerPorId(int id) {
+    public Equipo obtener(int id) {
         String sql = "SELECT * FROM equipo WHERE id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
@@ -38,7 +38,15 @@ public class EquipoDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return null; 
     }
-
+public int contar() {
+    String sql = "SELECT COUNT(*) FROM equipo";
+    try (Connection c = DatabaseManager.getConnection();
+         Statement s = c.createStatement();
+         ResultSet r = s.executeQuery(sql)) {
+        if (r.next()) return r.getInt(1);
+    } catch (SQLException e) { e.printStackTrace(); }
+    return 0;
+}
 
     public List<Equipo> buscar(String texto) {
         List<Equipo> lista = new ArrayList<>();

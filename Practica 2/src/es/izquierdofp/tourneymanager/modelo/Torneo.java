@@ -10,12 +10,12 @@ package es.izquierdofp.tourneymanager.modelo;
  */
 public class Torneo {
     
-    protected int id;
-    protected String nombre;
-    protected int juegoId;
-    protected String fecha;
-    protected double premio;
-    protected boolean online;
+    private int id;
+    private String nombre;
+    private int juegoId;
+    private String fecha;
+    private double premio;
+    private boolean online;
 
     public Torneo(int id, String nombre, int juegoId, String fecha, double premio, boolean online) {
         this.id = id;

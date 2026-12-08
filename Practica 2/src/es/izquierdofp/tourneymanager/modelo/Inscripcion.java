@@ -6,10 +6,10 @@ package es.izquierdofp.tourneymanager.modelo;
  */
 public class Inscripcion {
 
-    protected int id;
-    protected int equipoId;
-    protected int torneoId;
-    protected Integer posicion; 
+    private int id;
+    private int equipoId;
+    private int torneoId;
+    private Integer posicion; 
     
     public Inscripcion(int id, int equipoId, int torneoId, Integer posicion) {
         this.id = id;

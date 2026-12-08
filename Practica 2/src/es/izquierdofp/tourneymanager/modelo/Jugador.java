@@ -11,12 +11,12 @@ package es.izquierdofp.tourneymanager.modelo;
 public class Jugador {
  
     
-        protected int id;
-        protected int equipoId;
-        protected int rolId;
-        protected String nick;
-        protected String nombre;
-        protected int edad;
+        private int id;
+        private int equipoId;
+        private int rolId;
+        private String nick;
+        private String nombre;
+        private int edad;
 
     public Jugador(int id, int equipoId, int rolId, String nick, String nombre, int edad) {
         this.id = id;

@@ -29,7 +29,7 @@ public class JugadorDAO {
     }
 
     
-    public Jugador obtenerPorId(int id) {
+    public Jugador obtener(int id) {
         String sql = "SELECT * FROM jugador WHERE id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
@@ -135,7 +135,15 @@ public class JugadorDAO {
             }
         }
     }
-
+public int contar() {
+    String sql = "SELECT COUNT(*) FROM jugador";
+    try (Connection c = DatabaseManager.getConnection();
+         Statement s = c.createStatement();
+         ResultSet r = s.executeQuery(sql)) {
+        if (r.next()) return r.getInt(1);
+    } catch (SQLException e) { e.printStackTrace(); }
+    return 0;
+}
     
     private Jugador mapear(ResultSet r) throws SQLException {
         Jugador j = new Jugador();

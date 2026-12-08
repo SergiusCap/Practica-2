@@ -10,11 +10,11 @@ package es.izquierdofp.tourneymanager.modelo;
  */
 public class Equipo {
     
-    protected int id;
-    protected String nombre;
-    protected String ciudad;
-    protected int fundacion;
-    protected String logo;
+    private int id;
+    private String nombre;
+    private String ciudad;
+    private int fundacion;
+    private String logo;
 
     public Equipo() {
     }

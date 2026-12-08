@@ -9,8 +9,8 @@ package es.izquierdofp.tourneymanager.modelo;
  * @author 2DAM
  */
 public class Rol {
-    protected int id;
-    protected String nombre;
+    private int id;
+    private String nombre;
 
     public Rol(int id, String nombre) {
         this.id = id;

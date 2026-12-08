@@ -25,9 +25,17 @@ public class JuegoDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return lista;
     }
-
+public int contar() {
+    String sql = "SELECT COUNT(*) FROM juego";
+    try (Connection c = DatabaseManager.getConnection();
+         Statement s = c.createStatement();
+         ResultSet r = s.executeQuery(sql)) {
+        if (r.next()) return r.getInt(1);
+    } catch (SQLException e) { e.printStackTrace(); }
+    return 0;
+}
    
-    public Juego obtenerPorId(int id) {
+    public Juego obtener(int id) {
         String sql = "SELECT * FROM juego WHERE id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {

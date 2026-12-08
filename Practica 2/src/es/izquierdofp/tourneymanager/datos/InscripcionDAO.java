@@ -27,9 +27,17 @@ public class InscripcionDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return lista;
     }
-
+public int contar() {
+    String sql = "SELECT COUNT(*) FROM inscripcion";
+    try (Connection c = DatabaseManager.getConnection();
+         Statement s = c.createStatement();
+         ResultSet r = s.executeQuery(sql)) {
+        if (r.next()) return r.getInt(1);
+    } catch (SQLException e) { e.printStackTrace(); }
+    return 0;
+}
     
-    public Inscripcion obtenerPorId(int id) {
+    public Inscripcion obtener(int id) {
         String sql = "SELECT * FROM inscripcion WHERE id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
