@@ -1,14 +1,50 @@
 package es.izquierdofp.tourneymanager.vista;
 
 import es.izquierdofp.tourneymanager.datos.RolDAO;
+import es.izquierdofp.tourneymanager.modelo.Equipo;
+import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.modelo.Rol;
 
 public class DialogoJugador extends javax.swing.JDialog {
 
+    private final boolean edicion;
+    private final int idOriginal;
+    private final int equipoId;
+
     public DialogoJugador(java.awt.Frame parent, boolean modal) {
+        this(parent, modal, null, null);
+    }
+
+    public DialogoJugador(java.awt.Frame parent, boolean modal, Equipo equipo) {
+        this(parent, modal, equipo, null);
+    }
+
+    public DialogoJugador(java.awt.Frame parent, boolean modal, Equipo equipo, Jugador jugador) {
         super(parent, modal);
+        if (jugador != null && (equipo == null || equipo.getId() != jugador.getEquipoId())) {
+            dispose();
+            throw new IllegalArgumentException("El jugador debe pertenecer al equipo seleccionado.");
+        }
+        edicion = jugador != null;
+        idOriginal = edicion ? jugador.getId() : 0;
+        equipoId = equipo == null ? 0 : equipo.getId();
         initComponents();
         cargarRoles();
+        if (equipo != null) {
+            LblNombreEquipo.setText(equipo.getNombre());
+        }
+        BtnGuardar.setEnabled(equipoId > 0);
+        if (edicion) {
+            TxtNick.setText(jugador.getNick());
+            TxtNombre.setText(jugador.getNombre());
+            SpnEdad.setValue(jugador.getEdad());
+            for (int indice = 0; indice < CmbRol.getItemCount(); indice++) {
+                if (CmbRol.getItemAt(indice).getId() == jugador.getRolId()) {
+                    CmbRol.setSelectedIndex(indice);
+                    break;
+                }
+            }
+        }
         setLocationRelativeTo(parent);
     }
 
