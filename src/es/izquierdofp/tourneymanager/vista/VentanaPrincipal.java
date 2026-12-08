@@ -4,6 +4,9 @@
  */
 package es.izquierdofp.tourneymanager.vista;
 
+import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 import es.izquierdofp.tourneymanager.vista.TorneosTableModel;
 import es.izquierdofp.tourneymanager.vista.JugadoresTableModel;
 import es.izquierdofp.tourneymanager.vista.InscripcionesTableModel;
@@ -13,12 +16,16 @@ import es.izquierdofp.tourneymanager.datos.EquipoDAO;
 import es.izquierdofp.tourneymanager.datos.InscripcionDAO;
 import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.JViewport;
+import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -50,6 +57,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal() {
         initComponents();
         configurarTablas();
+        configurarMenuContextual();
         configurarBuscadores();
         configurarSelectorCSV();
         actualizarEstadisticas();
@@ -70,8 +78,79 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaEquipos.getSelectionModel().addListSelectionListener(evento -> {
             if (!evento.getValueIsAdjusting()) {
                 cargarJugadoresDelEquipoSeleccionado();
+                actualizarBotonesJugadores();
             }
         });
+        TablaJugadores.getSelectionModel().addListSelectionListener(evento -> {
+            if (!evento.getValueIsAdjusting()) {
+                actualizarBotonesJugadores();
+            }
+        });
+        actualizarBotonesJugadores();
+    }
+
+    private void actualizarBotonesJugadores() {
+        boolean hayEquipo = TablaEquipos.getSelectedRow() >= 0;
+        boolean hayJugador = hayEquipo && TablaJugadores.getSelectedRow() >= 0;
+        BtnAñadirJugador.setEnabled(hayEquipo);
+        BtnEditarJugador.setEnabled(hayJugador);
+        BtnQuitarJugador.setEnabled(hayJugador);
+    }
+
+    private void configurarMenuContextual() {
+        MouseAdapter seleccionContextual = new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent evento) {
+                seleccionarFilaContextual(evento);
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent evento) {
+                seleccionarFilaContextual(evento);
+            }
+        };
+
+        for (JTable tabla : new JTable[]{TablaEquipos, TablaJugadores, TablaTorneos, TablaInscripciones}) {
+            tabla.addMouseListener(seleccionContextual);
+            if (tabla.getParent() instanceof JViewport viewport) {
+                viewport.addMouseListener(seleccionContextual);
+            }
+        }
+        PopupEditar.setEnabled(false);
+        PopupEliminar.setEnabled(false);
+    }
+
+    private void seleccionarFilaContextual(MouseEvent evento) {
+        if (!evento.isPopupTrigger() && !SwingUtilities.isRightMouseButton(evento)) {
+            return;
+        }
+
+        JTable tabla;
+        if (evento.getSource() instanceof JTable tablaPulsada) {
+            tabla = tablaPulsada;
+        } else {
+            tabla = (JTable) ((JViewport) evento.getSource()).getView();
+        }
+        int filaVista = tabla.rowAtPoint(SwingUtilities.convertPoint(
+                evento.getComponent(), evento.getPoint(), tabla));
+        if (filaVista >= 0) {
+            tabla.setRowSelectionInterval(filaVista, filaVista);
+        } else {
+            tabla.clearSelection();
+        }
+
+        PopupTablas.setInvoker(tabla);
+        boolean hayFila = obtenerFilaModeloContextual() >= 0;
+        PopupEditar.setEnabled(hayFila);
+        PopupEliminar.setEnabled(hayFila);
+    }
+
+    private int obtenerFilaModeloContextual() {
+        if (!(PopupTablas.getInvoker() instanceof JTable tabla)) {
+            return -1;
+        }
+        int filaVista = tabla.getSelectedRow();
+        return filaVista < 0 ? -1 : tabla.convertRowIndexToModel(filaVista);
     }
 
     private void configurarBuscadores() {
@@ -280,9 +359,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ItemAcercaDe = new javax.swing.JMenuItem();
 
         PopupEditar.setText("Editar");
+        PopupEditar.addActionListener(this::PopupEditarActionPerformed);
         PopupTablas.add(PopupEditar);
 
         PopupEliminar.setText("Eliminar");
+        PopupEliminar.addActionListener(this::PopupEliminarActionPerformed);
         PopupTablas.add(PopupEliminar);
 
         SelectorCSV.setDialogType(javax.swing.JFileChooser.SAVE_DIALOG);
@@ -347,12 +428,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Equipos.add(DivideEquipos, java.awt.BorderLayout.CENTER);
 
         BtnAñadirJugador.setText("Añadir");
+        BtnAñadirJugador.addActionListener(this::BtnAñadirJugadorActionPerformed);
         PanelBotonesJugadores.add(BtnAñadirJugador);
 
         BtnEditarJugador.setText("Editar");
+        BtnEditarJugador.addActionListener(this::BtnEditarJugadorActionPerformed);
         PanelBotonesJugadores.add(BtnEditarJugador);
 
         BtnQuitarJugador.setText("Quitar");
+        BtnQuitarJugador.addActionListener(this::BtnQuitarJugadorActionPerformed);
         PanelBotonesJugadores.add(BtnQuitarJugador);
 
         Equipos.add(PanelBotonesJugadores, java.awt.BorderLayout.SOUTH);
@@ -436,6 +520,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         ItemSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         ItemSalir.setText("Salir");
+        ItemSalir.addActionListener(this::ItemSalirActionPerformed);
         MenuArchivo.add(ItemSalir);
 
         BarraMenu.add(MenuArchivo);
@@ -444,17 +529,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         ItemNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         ItemNuevo.setText("Nuevo");
+        ItemNuevo.addActionListener(this::ItemNuevoActionPerformed);
         MenuEdicion.add(ItemNuevo);
 
         ItemEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         ItemEditar.setText("Editar");
+        ItemEditar.addActionListener(this::ItemEditarActionPerformed);
         MenuEdicion.add(ItemEditar);
 
         ItemEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
         ItemEliminar.setText("Eliminar");
+        ItemEliminar.addActionListener(this::ItemEliminarActionPerformed);
         MenuEdicion.add(ItemEliminar);
 
         ItemCatalogos.setText("Catálogos");
+        ItemCatalogos.addActionListener(this::ItemCatalogosActionPerformed);
         MenuEdicion.add(ItemCatalogos);
 
         BarraMenu.add(MenuEdicion);
@@ -462,9 +551,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         MenuVer.setText("Ver");
 
         ItemTemaClaro.setText("Tema claro");
+        ItemTemaClaro.addActionListener(this::ItemTemaClaroActionPerformed);
         MenuVer.add(ItemTemaClaro);
 
         ItemTemaOscuro.setText("Tema oscuro");
+        ItemTemaOscuro.addActionListener(this::ItemTemaOscuroActionPerformed);
         MenuVer.add(ItemTemaOscuro);
 
         BarraMenu.add(MenuVer);
@@ -472,6 +563,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         MenuAyuda.setText("Ayuda");
 
         ItemAcercaDe.setText("Acerca de");
+        ItemAcercaDe.addActionListener(this::ItemAcercaDeActionPerformed);
         MenuAyuda.add(ItemAcercaDe);
 
         BarraMenu.add(MenuAyuda);
@@ -489,26 +581,72 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         exportarCSV();
     }//GEN-LAST:event_ItemExportarCSVActionPerformed
 
+    private void ItemTemaClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemTemaClaroActionPerformed
+        if (FlatLightLaf.setup()) {
+            FlatLaf.updateUI();
+            SelectorCSV.updateUI();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se ha podido aplicar el tema claro.",
+                    "Cambiar tema", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_ItemTemaClaroActionPerformed
+
+    private void ItemTemaOscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemTemaOscuroActionPerformed
+        if (FlatDarkLaf.setup()) {
+            FlatLaf.updateUI();
+            SelectorCSV.updateUI();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se ha podido aplicar el tema oscuro.",
+                    "Cambiar tema", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_ItemTemaOscuroActionPerformed
+
+    private void ItemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_ItemSalirActionPerformed
+
+    private void ItemAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemAcercaDeActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "TourneyManager\nVersión 1.0\n\n"
+                + "Gestor de torneos de eSports.\n\n"
+                + "2º DAM — Izquierdo FP\nCurso 2026/2027",
+                "Acerca de", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_ItemAcercaDeActionPerformed
+
+    private void ItemNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemNuevoActionPerformed
+    }//GEN-LAST:event_ItemNuevoActionPerformed
+
+    private void ItemEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemEditarActionPerformed
+    }//GEN-LAST:event_ItemEditarActionPerformed
+
+    private void ItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemEliminarActionPerformed
+    }//GEN-LAST:event_ItemEliminarActionPerformed
+
+    private void ItemCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemCatalogosActionPerformed
+    }//GEN-LAST:event_ItemCatalogosActionPerformed
+
+    private void PopupEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PopupEditarActionPerformed
+    }//GEN-LAST:event_PopupEditarActionPerformed
+
+    private void PopupEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PopupEliminarActionPerformed
+    }//GEN-LAST:event_PopupEliminarActionPerformed
+
+    private void BtnAñadirJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAñadirJugadorActionPerformed
+    }//GEN-LAST:event_BtnAñadirJugadorActionPerformed
+
+    private void BtnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditarJugadorActionPerformed
+    }//GEN-LAST:event_BtnEditarJugadorActionPerformed
+
+    private void BtnQuitarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnQuitarJugadorActionPerformed
+    }//GEN-LAST:event_BtnQuitarJugadorActionPerformed
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        if (!FlatLightLaf.setup()) {
+            logger.warning("No se ha podido aplicar el tema claro inicial.");
         }
-        //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
