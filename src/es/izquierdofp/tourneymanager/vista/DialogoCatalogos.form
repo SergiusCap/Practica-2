@@ -42,37 +42,194 @@
         </Group>
       </Group>
     </DimensionLayout>
-<DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" alignment="0" attributes="0"><EmptySpace min="16" pref="16" max="16" attributes="0" /><Group type="103" groupAlignment="0" attributes="0"><Component id="PanelJuegos" min="-2" max="-2" attributes="0" /><Component id="PanelRoles" min="-2" max="-2" attributes="0" /></Group><EmptySpace min="16" pref="16" max="16" attributes="0" /><Component id="SeparadorBotones" min="-2" max="-2" attributes="0" /><EmptySpace min="12" pref="12" max="12" attributes="0" /><Component id="BtnCerrar" min="-2" max="-2" attributes="0" /><EmptySpace min="16" pref="16" max="16" attributes="0" /></Group></Group></DimensionLayout></Layout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="16" pref="16" max="16" attributes="0" />
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="PanelJuegos" min="-2" max="-2" attributes="0" />
+            <Component id="PanelRoles" min="-2" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="16" pref="16" max="16" attributes="0" />
+          <Component id="SeparadorBotones" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="12" pref="12" max="12" attributes="0" />
+          <Component id="BtnCerrar" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="16" pref="16" max="16" attributes="0" />
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
   <SubComponents>
     <Container class="javax.swing.JPanel" name="PanelJuegos">
-<Layout>
-<DimensionLayout dim="0"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" alignment="0" attributes="0"><EmptySpace min="10" pref="10" max="10" attributes="0" /><Group type="103" groupAlignment="0" attributes="0"><Component id="LblJuegos" min="-2" max="-2" attributes="0" /><Component id="ScrollJuegos" min="-1" pref="260" max="32767" attributes="0" /><Component id="BtnAnadirJuego" min="-1" pref="260" max="32767" attributes="0" /><Component id="BtnRenombrarJuego" min="-1" pref="260" max="32767" attributes="0" /><Component id="BtnEliminarJuego" min="-1" pref="260" max="32767" attributes="0" /></Group><EmptySpace min="10" pref="10" max="10" attributes="0" /></Group></Group></DimensionLayout>
-<DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" alignment="0" attributes="0"><EmptySpace min="10" pref="10" max="10" attributes="0" /><Component id="LblJuegos" min="-2" max="-2" attributes="0" /><EmptySpace min="8" pref="8" max="8" attributes="0" /><Component id="ScrollJuegos" min="-2" pref="160" max="-2" attributes="0" /><EmptySpace min="8" pref="8" max="8" attributes="0" /><Component id="BtnAnadirJuego" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="BtnRenombrarJuego" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="BtnEliminarJuego" min="-2" max="-2" attributes="0" /><EmptySpace min="10" pref="10" max="10" attributes="0" /></Group></Group></DimensionLayout>
-</Layout>
-<SubComponents>
-<Component class="javax.swing.JLabel" name="LblJuegos"><Properties><Property name="text" type="java.lang.String" value="Juegos" /><Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="ListaJuegos" /></Property></Properties></Component>
-<Container class="javax.swing.JScrollPane" name="ScrollJuegos"><Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" /><SubComponents><Component class="javax.swing.JList" name="ListaJuegos"><Properties><Property name="selectionMode" type="int" value="0" /><Property name="visibleRowCount" type="int" value="8" /></Properties><AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;es.izquierdofp.tourneymanager.modelo.Juego&gt;" /></AuxValues></Component></SubComponents></Container>
-<Component class="javax.swing.JButton" name="BtnAnadirJuego"><Properties><Property name="text" type="java.lang.String" value="Añadir" /></Properties></Component>
-<Component class="javax.swing.JButton" name="BtnRenombrarJuego"><Properties><Property name="text" type="java.lang.String" value="Renombrar" /></Properties></Component>
-<Component class="javax.swing.JButton" name="BtnEliminarJuego"><Properties><Property name="text" type="java.lang.String" value="Eliminar" /></Properties></Component>
-</SubComponents></Container>
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="LblJuegos" min="-2" max="-2" attributes="0" />
+                <Component id="ScrollJuegos" min="-1" pref="260" max="32767" attributes="0" />
+                <Component id="BtnAnadirJuego" min="-1" pref="260" max="32767" attributes="0" />
+                <Component id="BtnRenombrarJuego" min="-1" pref="260" max="32767" attributes="0" />
+                <Component id="BtnEliminarJuego" min="-1" pref="260" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+              <Component id="LblJuegos" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="ScrollJuegos" min="-2" pref="160" max="-2" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="BtnAnadirJuego" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="6" pref="6" max="6" attributes="0" />
+              <Component id="BtnRenombrarJuego" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="6" pref="6" max="6" attributes="0" />
+              <Component id="BtnEliminarJuego" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="LblJuegos">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Juegos" />
+            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+              <ComponentRef name="ListaJuegos" />
+            </Property>
+          </Properties>
+        </Component>
+        <Container class="javax.swing.JScrollPane" name="ScrollJuegos">
+          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+          <SubComponents>
+            <Component class="javax.swing.JList" name="ListaJuegos">
+              <Properties>
+                <Property name="selectionMode" type="int" value="0" />
+                <Property name="visibleRowCount" type="int" value="8" />
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;es.izquierdofp.tourneymanager.modelo.Juego&gt;" />
+              </AuxValues>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Component class="javax.swing.JButton" name="BtnAnadirJuego">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Añadir" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnAnadirJuegoActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="BtnRenombrarJuego">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Renombrar" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnRenombrarJuegoActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="BtnEliminarJuego">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Eliminar" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
     <Container class="javax.swing.JPanel" name="PanelRoles">
-<Layout>
-<DimensionLayout dim="0"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" alignment="0" attributes="0"><EmptySpace min="10" pref="10" max="10" attributes="0" /><Group type="103" groupAlignment="0" attributes="0"><Component id="LblRoles" min="-2" max="-2" attributes="0" /><Component id="ScrollRoles" min="-1" pref="260" max="32767" attributes="0" /><Component id="BtnAnadirRol" min="-1" pref="260" max="32767" attributes="0" /><Component id="BtnRenombrarRol" min="-1" pref="260" max="32767" attributes="0" /><Component id="BtnEliminarRol" min="-1" pref="260" max="32767" attributes="0" /></Group><EmptySpace min="10" pref="10" max="10" attributes="0" /></Group></Group></DimensionLayout>
-<DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" alignment="0" attributes="0"><EmptySpace min="10" pref="10" max="10" attributes="0" /><Component id="LblRoles" min="-2" max="-2" attributes="0" /><EmptySpace min="8" pref="8" max="8" attributes="0" /><Component id="ScrollRoles" min="-2" pref="160" max="-2" attributes="0" /><EmptySpace min="8" pref="8" max="8" attributes="0" /><Component id="BtnAnadirRol" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="BtnRenombrarRol" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="BtnEliminarRol" min="-2" max="-2" attributes="0" /><EmptySpace min="10" pref="10" max="10" attributes="0" /></Group></Group></DimensionLayout>
-</Layout>
-<SubComponents>
-<Component class="javax.swing.JLabel" name="LblRoles"><Properties><Property name="text" type="java.lang.String" value="Roles" /><Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="ListaRoles" /></Property></Properties></Component>
-<Container class="javax.swing.JScrollPane" name="ScrollRoles"><Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" /><SubComponents><Component class="javax.swing.JList" name="ListaRoles"><Properties><Property name="selectionMode" type="int" value="0" /><Property name="visibleRowCount" type="int" value="8" /></Properties><AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;es.izquierdofp.tourneymanager.modelo.Rol&gt;" /></AuxValues></Component></SubComponents></Container>
-<Component class="javax.swing.JButton" name="BtnAnadirRol"><Properties><Property name="text" type="java.lang.String" value="Añadir" /></Properties></Component>
-<Component class="javax.swing.JButton" name="BtnRenombrarRol"><Properties><Property name="text" type="java.lang.String" value="Renombrar" /></Properties></Component>
-<Component class="javax.swing.JButton" name="BtnEliminarRol"><Properties><Property name="text" type="java.lang.String" value="Eliminar" /></Properties></Component>
-</SubComponents></Container>
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="LblRoles" min="-2" max="-2" attributes="0" />
+                <Component id="ScrollRoles" min="-1" pref="260" max="32767" attributes="0" />
+                <Component id="BtnAnadirRol" min="-1" pref="260" max="32767" attributes="0" />
+                <Component id="BtnRenombrarRol" min="-1" pref="260" max="32767" attributes="0" />
+                <Component id="BtnEliminarRol" min="-1" pref="260" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+              <Component id="LblRoles" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="ScrollRoles" min="-2" pref="160" max="-2" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="BtnAnadirRol" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="6" pref="6" max="6" attributes="0" />
+              <Component id="BtnRenombrarRol" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="6" pref="6" max="6" attributes="0" />
+              <Component id="BtnEliminarRol" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="LblRoles">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Roles" />
+            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+              <ComponentRef name="ListaRoles" />
+            </Property>
+          </Properties>
+        </Component>
+        <Container class="javax.swing.JScrollPane" name="ScrollRoles">
+          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+          <SubComponents>
+            <Component class="javax.swing.JList" name="ListaRoles">
+              <Properties>
+                <Property name="selectionMode" type="int" value="0" />
+                <Property name="visibleRowCount" type="int" value="8" />
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;es.izquierdofp.tourneymanager.modelo.Rol&gt;" />
+              </AuxValues>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Component class="javax.swing.JButton" name="BtnAnadirRol">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Añadir" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnAnadirRolActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="BtnRenombrarRol">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Renombrar" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnRenombrarRolActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="BtnEliminarRol">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Eliminar" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
     <Component class="javax.swing.JSeparator" name="SeparadorBotones" />
     <Component class="javax.swing.JButton" name="BtnCerrar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Cerrar" />
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnCerrarActionPerformed" />
+      </Events>
     </Component>
   </SubComponents>
 </Form>

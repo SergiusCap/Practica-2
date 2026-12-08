@@ -6,6 +6,7 @@ import es.izquierdofp.tourneymanager.modelo.Juego;
 import es.izquierdofp.tourneymanager.modelo.Rol;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
+import javax.swing.JOptionPane;
 
 public class DialogoCatalogos extends javax.swing.JDialog {
 
@@ -20,6 +21,9 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         configurarListas();
         cargarJuegos();
         cargarRoles();
+        getRootPane().registerKeyboardAction(this::BtnCerrarActionPerformed,
+                javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0),
+                javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
         setLocationRelativeTo(parent);
     }
 
@@ -59,6 +63,98 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         }
     }
 
+    private String validarNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío.");
+        }
+        return nombre.trim();
+    }
+
+    private Juego guardarJuego(String nombre, int id) {
+        nombre = validarNombre(nombre);
+        for (Juego existente : juegoDAO.listar()) {
+            if (existente.getId() != id && nombre.equalsIgnoreCase(existente.getNombre().trim())) {
+                throw new IllegalArgumentException("Ya existe un juego con ese nombre.");
+            }
+        }
+        Juego juego = new Juego(id, nombre);
+        if (id == 0) {
+            int nuevoId = juegoDAO.insertar(juego);
+            if (nuevoId <= 0) {
+                throw new IllegalStateException("No se pudo añadir el juego. Comprueba los datos e inténtalo de nuevo.");
+            }
+            juego.setId(nuevoId);
+        } else if (!juegoDAO.actualizar(juego)) {
+            throw new IllegalStateException("No se pudo renombrar el juego. Puede que ya no exista.");
+        }
+        cargarJuegos();
+        for (int indice = 0; indice < modeloJuegos.size(); indice++) {
+            if (modeloJuegos.get(indice).getId() == juego.getId()) {
+                ListaJuegos.setSelectedIndex(indice);
+                ListaJuegos.ensureIndexIsVisible(indice);
+                break;
+            }
+        }
+        return juego;
+    }
+
+    private Rol guardarRol(String nombre, int id) {
+        nombre = validarNombre(nombre);
+        for (Rol existente : rolDAO.listar()) {
+            if (existente.getId() != id && nombre.equalsIgnoreCase(existente.getNombre().trim())) {
+                throw new IllegalArgumentException("Ya existe un rol con ese nombre.");
+            }
+        }
+        Rol rol = new Rol(id, nombre);
+        if (id == 0) {
+            int nuevoId = rolDAO.insertar(rol);
+            if (nuevoId <= 0) {
+                throw new IllegalStateException("No se pudo añadir el rol. Comprueba los datos e inténtalo de nuevo.");
+            }
+            rol.setId(nuevoId);
+        } else if (!rolDAO.actualizar(rol)) {
+            throw new IllegalStateException("No se pudo renombrar el rol. Puede que ya no exista.");
+        }
+        cargarRoles();
+        for (int indice = 0; indice < modeloRoles.size(); indice++) {
+            if (modeloRoles.get(indice).getId() == rol.getId()) {
+                ListaRoles.setSelectedIndex(indice);
+                ListaRoles.ensureIndexIsVisible(indice);
+                break;
+            }
+        }
+        return rol;
+    }
+
+    private void gestionarNombre(boolean esJuego, boolean editar) {
+        Juego juego = ListaJuegos.getSelectedValue();
+        Rol rol = ListaRoles.getSelectedValue();
+        if (editar && (esJuego ? juego == null : rol == null)) {
+            JOptionPane.showMessageDialog(this, esJuego ? "Selecciona un juego." : "Selecciona un rol.",
+                    "Gestión de catálogos", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        String actual = editar ? (esJuego ? juego.getNombre() : rol.getNombre()) : "";
+        String titulo = (editar ? "Renombrar " : "Añadir ") + (esJuego ? "juego" : "rol");
+        String entrada = (String) JOptionPane.showInputDialog(this, "Nombre:", titulo,
+                JOptionPane.QUESTION_MESSAGE, null, null, actual);
+        if (entrada == null) {
+            return;
+        }
+        try {
+            if (esJuego) {
+                guardarJuego(entrada, editar ? juego.getId() : 0);
+            } else {
+                guardarRol(entrada, editar ? rol.getId() : 0);
+            }
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Gestión de catálogos", JOptionPane.ERROR_MESSAGE);
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo guardar el cambio. Inténtalo de nuevo.",
+                    "Gestión de catálogos", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -92,7 +188,9 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         ListaJuegos.setVisibleRowCount(8);
         ScrollJuegos.setViewportView(ListaJuegos);
         BtnAnadirJuego.setText("Añadir");
+        BtnAnadirJuego.addActionListener(this::BtnAnadirJuegoActionPerformed);
         BtnRenombrarJuego.setText("Renombrar");
+        BtnRenombrarJuego.addActionListener(this::BtnRenombrarJuegoActionPerformed);
         BtnEliminarJuego.setText("Eliminar");
 
         javax.swing.GroupLayout layoutJuegos = new javax.swing.GroupLayout(PanelJuegos);
@@ -130,7 +228,9 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         ListaRoles.setVisibleRowCount(8);
         ScrollRoles.setViewportView(ListaRoles);
         BtnAnadirRol.setText("Añadir");
+        BtnAnadirRol.addActionListener(this::BtnAnadirRolActionPerformed);
         BtnRenombrarRol.setText("Renombrar");
+        BtnRenombrarRol.addActionListener(this::BtnRenombrarRolActionPerformed);
         BtnEliminarRol.setText("Eliminar");
 
         javax.swing.GroupLayout layoutRoles = new javax.swing.GroupLayout(PanelRoles);
@@ -164,6 +264,7 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         );
 
         BtnCerrar.setText("Cerrar");
+        BtnCerrar.addActionListener(this::BtnCerrarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -198,6 +299,26 @@ public class DialogoCatalogos extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BtnAnadirJuegoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAnadirJuegoActionPerformed
+        gestionarNombre(true, false);
+    }//GEN-LAST:event_BtnAnadirJuegoActionPerformed
+
+    private void BtnRenombrarJuegoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRenombrarJuegoActionPerformed
+        gestionarNombre(true, true);
+    }//GEN-LAST:event_BtnRenombrarJuegoActionPerformed
+
+    private void BtnAnadirRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAnadirRolActionPerformed
+        gestionarNombre(false, false);
+    }//GEN-LAST:event_BtnAnadirRolActionPerformed
+
+    private void BtnRenombrarRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRenombrarRolActionPerformed
+        gestionarNombre(false, true);
+    }//GEN-LAST:event_BtnRenombrarRolActionPerformed
+
+    private void BtnCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCerrarActionPerformed
+        dispose();
+    }//GEN-LAST:event_BtnCerrarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelJuegos;
