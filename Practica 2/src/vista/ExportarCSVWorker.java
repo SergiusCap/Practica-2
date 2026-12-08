@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.concurrent.ExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
 import javax.swing.table.TableModel;
@@ -61,10 +62,17 @@ public class ExportarCSVWorker extends SwingWorker<Void, Void> {
     protected void done() {
         try {
             get();
-            JOptionPane.showMessageDialog(padre, "Exportado a " + archivo.getName());
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(padre, "Error al exportar: " + e.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(padre, "Exportado a " + archivo.getAbsolutePath(),
+                    "Exportar CSV", JOptionPane.INFORMATION_MESSAGE);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            JOptionPane.showMessageDialog(padre, "Se ha interrumpido la exportación.",
+                    "Exportar CSV", JOptionPane.ERROR_MESSAGE);
+        } catch (ExecutionException e) {
+            Throwable causa = e.getCause();
+            String mensaje = causa == null ? e.getMessage() : causa.getMessage();
+            JOptionPane.showMessageDialog(padre, "Error al exportar: " + mensaje,
+                    "Exportar CSV", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

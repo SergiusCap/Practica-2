@@ -14,6 +14,7 @@ import java.util.Locale;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -174,6 +175,30 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             return null;
         }
         return archivo;
+    }
+
+    private void exportarCSV() {
+        try {
+            TableModel datos = obtenerDatosParaCSV();
+            File archivo = seleccionarArchivoCSV();
+            if (archivo == null) {
+                return;
+            }
+
+            ExportarCSVWorker tarea = new ExportarCSVWorker(datos, archivo, this);
+            tarea.addPropertyChangeListener(evento -> {
+                if ("state".equals(evento.getPropertyName())
+                        && evento.getNewValue() == SwingWorker.StateValue.DONE) {
+                    ItemExportarCSV.setEnabled(true);
+                }
+            });
+            ItemExportarCSV.setEnabled(false);
+            tarea.execute();
+        } catch (RuntimeException e) {
+            ItemExportarCSV.setEnabled(true);
+            JOptionPane.showMessageDialog(this, "Error al exportar: " + e.getMessage(),
+                    "Exportar CSV", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void actualizarEstadisticas() {
@@ -457,7 +482,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_TxtBuscarEquiposActionPerformed
 
     private void ItemExportarCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemExportarCSVActionPerformed
-        // TODO add your handling code here:
+        exportarCSV();
     }//GEN-LAST:event_ItemExportarCSVActionPerformed
 
     /**
