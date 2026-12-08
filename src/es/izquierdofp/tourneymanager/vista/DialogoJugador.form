@@ -1,37 +1,128 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-
+<?xml version="1.0" encoding="utf-8"?>
 <Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
   <Properties>
-    <Property name="defaultCloseOperation" type="int" value="2"/>
-    <Property name="title" type="java.lang.String" value="Gesti&#xf3;n de jugadores"/>
-    <Property name="modal" type="boolean" value="true"/>
-    <Property name="resizable" type="boolean" value="false"/>
+    <Property name="defaultCloseOperation" type="int" value="2" />
+    <Property name="title" type="java.lang.String" value="Gestión de jugadores" />
+    <Property name="modal" type="boolean" value="true" />
+    <Property name="resizable" type="boolean" value="false" />
   </Properties>
   <SyntheticProperties>
-    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
-    <SyntheticProperty name="generateCenter" type="boolean" value="false"/>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1" />
+    <SyntheticProperty name="generateCenter" type="boolean" value="false" />
   </SyntheticProperties>
   <AuxValues>
-    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
-    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
-    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
-    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
-    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
   </AuxValues>
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-        <EmptySpace min="0" pref="420" max="32767" attributes="0"/>
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" alignment="0" attributes="0">
+              <Component id="LblEquipo" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="LblNombreEquipo" min="-2" max="-2" attributes="0" />
+            </Group>
+            <Component id="LblNick" min="-2" max="-2" attributes="0" />
+            <Component id="TxtNick" min="-1" pref="380" max="32767" attributes="0" />
+            <Component id="LblNombre" min="-2" max="-2" attributes="0" />
+            <Component id="TxtNombre" min="-1" pref="380" max="32767" attributes="0" />
+            <Component id="LblRol" min="-2" max="-2" attributes="0" />
+            <Component id="CmbRol" min="0" pref="380" max="32767" attributes="0" />
+            <Component id="LblEdad" min="-2" max="-2" attributes="0" />
+            <Component id="SpnEdad" min="-1" pref="380" max="32767" attributes="0" />
+            <Component id="SeparadorBotones" max="32767" attributes="0" />
+            <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="0" pref="0" max="32767" attributes="0" />
+              <Component id="BtnCancelar" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="BtnGuardar" min="-2" max="-2" attributes="0" />
+            </Group>
+          </Group>
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+        </Group>
       </Group>
     </DimensionLayout>
-    <DimensionLayout dim="1">
-      <Group type="103" groupAlignment="0" attributes="0">
-        <EmptySpace min="0" pref="400" max="32767" attributes="0"/>
-      </Group>
-    </DimensionLayout>
-  </Layout>
+<DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" alignment="0" attributes="0"><EmptySpace min="20" pref="20" max="20" attributes="0" /><Group type="103" groupAlignment="3" attributes="0"><Component id="LblEquipo" alignment="3" min="-2" max="-2" attributes="0" /><Component id="LblNombreEquipo" alignment="3" min="-2" max="-2" attributes="0" /></Group><EmptySpace min="20" pref="20" max="20" attributes="0" /><Component id="LblNick" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="TxtNick" min="-2" max="-2" attributes="0" /><EmptySpace min="14" pref="14" max="14" attributes="0" /><Component id="LblNombre" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="TxtNombre" min="-2" max="-2" attributes="0" /><EmptySpace min="14" pref="14" max="14" attributes="0" /><Component id="LblRol" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="CmbRol" min="-2" max="-2" attributes="0" /><EmptySpace min="14" pref="14" max="14" attributes="0" /><Component id="LblEdad" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="SpnEdad" min="-2" max="-2" attributes="0" /><EmptySpace min="14" pref="14" max="14" attributes="0" /><Component id="SeparadorBotones" min="-2" max="-2" attributes="0" /><EmptySpace min="12" pref="12" max="12" attributes="0" /><Group type="103" groupAlignment="3" attributes="0"><Component id="BtnCancelar" alignment="3" min="-2" max="-2" attributes="0" /><Component id="BtnGuardar" alignment="3" min="-2" max="-2" attributes="0" /></Group><EmptySpace min="20" pref="20" max="20" attributes="0" /></Group></Group></DimensionLayout></Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="LblEquipo">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Equipo:" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="LblNombreEquipo">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Sin equipo" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="LblNick">
+      <Properties>
+        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+          <ComponentRef name="TxtNick" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Nick:" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="TxtNick"></Component>
+    <Component class="javax.swing.JLabel" name="LblNombre">
+      <Properties>
+        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+          <ComponentRef name="TxtNombre" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Nombre:" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="TxtNombre"></Component>
+    <Component class="javax.swing.JLabel" name="LblRol">
+      <Properties>
+        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+          <ComponentRef name="CmbRol" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Rol:" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="CmbRol">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;es.izquierdofp.tourneymanager.modelo.Rol&gt;" />
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JLabel" name="LblEdad">
+      <Properties>
+        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+          <ComponentRef name="SpnEdad" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Edad:" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JSpinner" name="SpnEdad">
+      <Properties>
+        <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor">
+          <SpinnerModel initial="18" minimum="14" maximum="60" numberType="java.lang.Integer" stepSize="1" type="number" />
+        </Property>
+        <Property name="editor" type="javax.swing.JComponent" editor="org.netbeans.modules.form.editors.SpinnerEditorEditor">
+          <SpinnerEditor format="0" type="3" />
+        </Property>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JSeparator" name="SeparadorBotones" />
+    <Component class="javax.swing.JButton" name="BtnCancelar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Cancelar" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="BtnGuardar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Guardar" />
+      </Properties>
+    </Component>
+  </SubComponents>
 </Form>
