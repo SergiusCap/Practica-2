@@ -13,14 +13,19 @@ import es.izquierdofp.tourneymanager.vista.InscripcionesTableModel;
 import es.izquierdofp.tourneymanager.vista.ExportarCSVWorker;
 import es.izquierdofp.tourneymanager.vista.EquiposTableModel;
 import es.izquierdofp.tourneymanager.datos.EquipoDAO;
+import es.izquierdofp.tourneymanager.datos.JuegoDAO;
+import es.izquierdofp.tourneymanager.datos.RolDAO;
 import es.izquierdofp.tourneymanager.datos.InscripcionDAO;
 import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import es.izquierdofp.tourneymanager.modelo.Equipo;
+import es.izquierdofp.tourneymanager.modelo.Torneo;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.List;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
@@ -60,7 +65,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         configurarMenuContextual();
         configurarBuscadores();
         configurarSelectorCSV();
-        actualizarEstadisticas();
+        actualizarDatos();
         setLocationRelativeTo(null);
     }
 
@@ -95,6 +100,42 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         BtnAñadirJugador.setEnabled(hayEquipo);
         BtnEditarJugador.setEnabled(hayJugador);
         BtnQuitarJugador.setEnabled(hayJugador);
+    }
+
+    private Equipo obtenerEquipoSeleccionado() {
+        int filaVista = TablaEquipos.getSelectedRow();
+        return filaVista < 0 ? null
+                : modeloEquipos.getEquipo(TablaEquipos.convertRowIndexToModel(filaVista));
+    }
+
+    private void actualizarDatos() {
+        Equipo seleccionado = obtenerEquipoSeleccionado();
+        Integer idEquipo = seleccionado == null ? null : seleccionado.getId();
+        List<Equipo> equipos = daoEquipos.listar();
+        List<Torneo> torneos = daoTorneos.listar();
+
+        buscarEquipos();
+        buscarTorneos();
+        modeloTorneos.setJuegos(new JuegoDAO().listar());
+        modeloJugadores.setRoles(new RolDAO().listar());
+        modeloInscripciones.setEquipos(equipos);
+        modeloInscripciones.setTorneos(torneos);
+        modeloInscripciones.setInscripciones(daoInscripciones.listar());
+
+        if (idEquipo != null) {
+            for (int filaModelo = 0; filaModelo < modeloEquipos.getRowCount(); filaModelo++) {
+                if (modeloEquipos.getEquipo(filaModelo).getId() == idEquipo) {
+                    int filaVista = TablaEquipos.convertRowIndexToView(filaModelo);
+                    if (filaVista >= 0) {
+                        TablaEquipos.setRowSelectionInterval(filaVista, filaVista);
+                    }
+                    break;
+                }
+            }
+        }
+        cargarJugadoresDelEquipoSeleccionado();
+        actualizarBotonesJugadores();
+        actualizarEstadisticas();
     }
 
     private void configurarMenuContextual() {
