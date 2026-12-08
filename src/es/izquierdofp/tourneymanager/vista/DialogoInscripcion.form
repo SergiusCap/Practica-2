@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="2" />
+    <Property name="title" type="java.lang.String" value="Gestión de inscripciones" />
+    <Property name="modal" type="boolean" value="true" />
+    <Property name="resizable" type="boolean" value="false" />
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1" />
+    <SyntheticProperty name="generateCenter" type="boolean" value="false" />
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="LblEquipo" min="-2" max="-2" attributes="0" />
+            <Component id="CmbEquipo" min="0" pref="380" max="32767" attributes="0" />
+            <Component id="LblTorneo" min="-2" max="-2" attributes="0" />
+            <Component id="CmbTorneo" min="0" pref="380" max="32767" attributes="0" />
+            <Component id="LblPosicion" min="-2" max="-2" attributes="0" />
+            <Component id="SpnPosicion" min="-1" pref="380" max="32767" attributes="0" />
+            <Component id="ChkSinJugar" min="-2" max="-2" attributes="0" />
+            <Component id="SeparadorBotones" max="32767" attributes="0" />
+            <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="0" pref="0" max="32767" attributes="0" />
+              <Component id="BtnCancelar" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="BtnGuardar" min="-2" max="-2" attributes="0" />
+            </Group>
+          </Group>
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+          <Component id="LblEquipo" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="6" pref="6" max="6" attributes="0" />
+          <Component id="CmbEquipo" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="14" pref="14" max="14" attributes="0" />
+          <Component id="LblTorneo" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="6" pref="6" max="6" attributes="0" />
+          <Component id="CmbTorneo" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="14" pref="14" max="14" attributes="0" />
+          <Component id="LblPosicion" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="6" pref="6" max="6" attributes="0" />
+          <Component id="SpnPosicion" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="14" pref="14" max="14" attributes="0" />
+          <Component id="ChkSinJugar" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="16" pref="16" max="16" attributes="0" />
+          <Component id="SeparadorBotones" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="12" pref="12" max="12" attributes="0" />
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="BtnCancelar" alignment="3" min="-2" max="-2" attributes="0" />
+            <Component id="BtnGuardar" alignment="3" min="-2" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="LblEquipo">
+      <Properties>
+        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+          <ComponentRef name="CmbEquipo" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Equipo:" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="CmbEquipo">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;es.izquierdofp.tourneymanager.modelo.Equipo&gt;" />
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JLabel" name="LblTorneo">
+      <Properties>
+        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+          <ComponentRef name="CmbTorneo" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Torneo:" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="CmbTorneo">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;es.izquierdofp.tourneymanager.modelo.Torneo&gt;" />
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JLabel" name="LblPosicion">
+      <Properties>
+        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+          <ComponentRef name="SpnPosicion" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Posición:" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JSpinner" name="SpnPosicion">
+      <Properties>
+        <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor">
+          <SpinnerModel initial="1" minimum="1" numberType="java.lang.Integer" stepSize="1" type="number" />
+        </Property>
+        <Property name="editor" type="javax.swing.JComponent" editor="org.netbeans.modules.form.editors.SpinnerEditorEditor">
+          <SpinnerEditor format="0" type="3" />
+        </Property>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JCheckBox" name="ChkSinJugar">
+      <Properties>
+        <Property name="selected" type="boolean" value="true" />
+        <Property name="text" type="java.lang.String" value="Sin jugar" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JSeparator" name="SeparadorBotones" />
+    <Component class="javax.swing.JButton" name="BtnCancelar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Cancelar" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="BtnGuardar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Guardar" />
+      </Properties>
+    </Component>
+  </SubComponents>
+</Form>
