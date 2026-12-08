@@ -67,7 +67,7 @@ public class DialogoClasificacion extends JDialog {
         }
         EquipoDAO equipoDAO = new EquipoDAO();
         for (Inscripcion i : new InscripcionDAO().listarPorTorneo(t.getId())) {
-            String equipo = equipoDAO.obtenerPorId(i.getEquipoId()).getNombre();
+            String equipo = equipoDAO.obtener(i.getEquipoId()).getNombre();
             modeloClasificacion.addRow(new Object[]{i.getPosicion(), equipo});
         }
     }

@@ -79,6 +79,8 @@ public class DatabaseManager {
               edad       INTEGER NOT NULL CHECK (edad BETWEEN 14 AND 60)
             );
             """;
+        es.izquierdofp.tourneymanager.datos.DatosdePrueba.cargarSiVacia();
+       
         try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
             
             for (String sentencia : sql.split(";")) {

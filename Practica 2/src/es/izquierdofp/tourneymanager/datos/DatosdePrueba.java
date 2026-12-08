@@ -131,5 +131,6 @@ public class DatosdePrueba {
         inscripcionDAO.insertar(new Inscripcion(e2.getId(), t2.getId(), 5));
         inscripcionDAO.insertar(new Inscripcion(e8.getId(), t2.getId(), 6));
         inscripcionDAO.insertar(new Inscripcion(e4.getId(), t2.getId(), 7));
+        
     }
 }

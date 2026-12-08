@@ -15,7 +15,6 @@ public class Main {
      */
     public static void main(String[] args) {
         es.izquierdofp.tourneymanager.datos.DatabaseManager.inicializar();
-        es.izquierdofp.tourneymanager.datos.DatosdePrueba.cargarSiVacia();
         es.izquierdofp.tourneymanager.vista.VentanaPrincipal.main(args);
     }
 
