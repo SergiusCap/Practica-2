@@ -78,8 +78,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaEquipos.getSelectionModel().addListSelectionListener(evento -> {
             if (!evento.getValueIsAdjusting()) {
                 cargarJugadoresDelEquipoSeleccionado();
+                actualizarBotonesJugadores();
             }
         });
+        TablaJugadores.getSelectionModel().addListSelectionListener(evento -> {
+            if (!evento.getValueIsAdjusting()) {
+                actualizarBotonesJugadores();
+            }
+        });
+        actualizarBotonesJugadores();
+    }
+
+    private void actualizarBotonesJugadores() {
+        boolean hayEquipo = TablaEquipos.getSelectedRow() >= 0;
+        boolean hayJugador = hayEquipo && TablaJugadores.getSelectedRow() >= 0;
+        BtnAñadirJugador.setEnabled(hayEquipo);
+        BtnEditarJugador.setEnabled(hayJugador);
+        BtnQuitarJugador.setEnabled(hayJugador);
     }
 
     private void configurarMenuContextual() {
@@ -413,12 +428,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Equipos.add(DivideEquipos, java.awt.BorderLayout.CENTER);
 
         BtnAñadirJugador.setText("Añadir");
+        BtnAñadirJugador.addActionListener(this::BtnAñadirJugadorActionPerformed);
         PanelBotonesJugadores.add(BtnAñadirJugador);
 
         BtnEditarJugador.setText("Editar");
+        BtnEditarJugador.addActionListener(this::BtnEditarJugadorActionPerformed);
         PanelBotonesJugadores.add(BtnEditarJugador);
 
         BtnQuitarJugador.setText("Quitar");
+        BtnQuitarJugador.addActionListener(this::BtnQuitarJugadorActionPerformed);
         PanelBotonesJugadores.add(BtnQuitarJugador);
 
         Equipos.add(PanelBotonesJugadores, java.awt.BorderLayout.SOUTH);
@@ -612,6 +630,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void PopupEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PopupEliminarActionPerformed
     }//GEN-LAST:event_PopupEliminarActionPerformed
+
+    private void BtnAñadirJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAñadirJugadorActionPerformed
+    }//GEN-LAST:event_BtnAñadirJugadorActionPerformed
+
+    private void BtnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditarJugadorActionPerformed
+    }//GEN-LAST:event_BtnEditarJugadorActionPerformed
+
+    private void BtnQuitarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnQuitarJugadorActionPerformed
+    }//GEN-LAST:event_BtnQuitarJugadorActionPerformed
 
     /**
      * @param args the command line arguments
