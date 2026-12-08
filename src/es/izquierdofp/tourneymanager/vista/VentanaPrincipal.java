@@ -344,9 +344,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ItemAcercaDe = new javax.swing.JMenuItem();
 
         PopupEditar.setText("Editar");
+        PopupEditar.addActionListener(this::PopupEditarActionPerformed);
         PopupTablas.add(PopupEditar);
 
         PopupEliminar.setText("Eliminar");
+        PopupEliminar.addActionListener(this::PopupEliminarActionPerformed);
         PopupTablas.add(PopupEliminar);
 
         SelectorCSV.setDialogType(javax.swing.JFileChooser.SAVE_DIALOG);
@@ -509,17 +511,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         ItemNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         ItemNuevo.setText("Nuevo");
+        ItemNuevo.addActionListener(this::ItemNuevoActionPerformed);
         MenuEdicion.add(ItemNuevo);
 
         ItemEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         ItemEditar.setText("Editar");
+        ItemEditar.addActionListener(this::ItemEditarActionPerformed);
         MenuEdicion.add(ItemEditar);
 
         ItemEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
         ItemEliminar.setText("Eliminar");
+        ItemEliminar.addActionListener(this::ItemEliminarActionPerformed);
         MenuEdicion.add(ItemEliminar);
 
         ItemCatalogos.setText("Catálogos");
+        ItemCatalogos.addActionListener(this::ItemCatalogosActionPerformed);
         MenuEdicion.add(ItemCatalogos);
 
         BarraMenu.add(MenuEdicion);
@@ -588,6 +594,24 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 + "2º DAM — Izquierdo FP\nCurso 2026/2027",
                 "Acerca de", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_ItemAcercaDeActionPerformed
+
+    private void ItemNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemNuevoActionPerformed
+    }//GEN-LAST:event_ItemNuevoActionPerformed
+
+    private void ItemEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemEditarActionPerformed
+    }//GEN-LAST:event_ItemEditarActionPerformed
+
+    private void ItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemEliminarActionPerformed
+    }//GEN-LAST:event_ItemEliminarActionPerformed
+
+    private void ItemCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemCatalogosActionPerformed
+    }//GEN-LAST:event_ItemCatalogosActionPerformed
+
+    private void PopupEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PopupEditarActionPerformed
+    }//GEN-LAST:event_PopupEditarActionPerformed
+
+    private void PopupEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PopupEliminarActionPerformed
+    }//GEN-LAST:event_PopupEliminarActionPerformed
 
     /**
      * @param args the command line arguments
