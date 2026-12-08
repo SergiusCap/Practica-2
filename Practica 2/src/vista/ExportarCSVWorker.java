@@ -1,7 +1,9 @@
 package vista;
 
 import java.awt.Component;
+import java.io.BufferedWriter;
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
@@ -22,7 +24,7 @@ public class ExportarCSVWorker extends SwingWorker<Void, Void> {
             if (c > 0) {
                 sb.append(";");
             }
-            sb.append(modelo.getColumnName(c));
+            sb.append(escaparCSV(modelo.getColumnName(c)));
         }
         sb.append("\n");
         for (int f = 0; f < modelo.getRowCount(); f++) {
@@ -31,7 +33,7 @@ public class ExportarCSVWorker extends SwingWorker<Void, Void> {
                     sb.append(";");
                 }
                 Object valor = modelo.getValueAt(f, c);
-                sb.append(valor != null ? valor : "");
+                sb.append(escaparCSV(valor));
             }
             sb.append("\n");
         }
@@ -40,8 +42,19 @@ public class ExportarCSVWorker extends SwingWorker<Void, Void> {
 
     @Override
     protected Void doInBackground() throws Exception {
-        Files.writeString(archivo.toPath(), texto);
+        try (BufferedWriter escritor = Files.newBufferedWriter(archivo.toPath(), StandardCharsets.UTF_8)) {
+            escritor.write(texto);
+        }
         return null;
+    }
+
+    private static String escaparCSV(Object valor) {
+        String texto = valor == null ? "" : valor.toString();
+        if (texto.contains(";") || texto.contains("\"")
+                || texto.contains("\n") || texto.contains("\r")) {
+            return "\"" + texto.replace("\"", "\"\"") + "\"";
+        }
+        return texto;
     }
 
     @Override
