@@ -52,7 +52,42 @@
         </Group>
       </Group>
     </DimensionLayout>
-<DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" alignment="0" attributes="0"><EmptySpace min="20" pref="20" max="20" attributes="0" /><Group type="103" groupAlignment="3" attributes="0"><Component id="LblEquipo" alignment="3" min="-2" max="-2" attributes="0" /><Component id="LblNombreEquipo" alignment="3" min="-2" max="-2" attributes="0" /></Group><EmptySpace min="20" pref="20" max="20" attributes="0" /><Component id="LblNick" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="TxtNick" min="-2" max="-2" attributes="0" /><EmptySpace min="14" pref="14" max="14" attributes="0" /><Component id="LblNombre" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="TxtNombre" min="-2" max="-2" attributes="0" /><EmptySpace min="14" pref="14" max="14" attributes="0" /><Component id="LblRol" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="CmbRol" min="-2" max="-2" attributes="0" /><EmptySpace min="14" pref="14" max="14" attributes="0" /><Component id="LblEdad" min="-2" max="-2" attributes="0" /><EmptySpace min="6" pref="6" max="6" attributes="0" /><Component id="SpnEdad" min="-2" max="-2" attributes="0" /><EmptySpace min="14" pref="14" max="14" attributes="0" /><Component id="SeparadorBotones" min="-2" max="-2" attributes="0" /><EmptySpace min="12" pref="12" max="12" attributes="0" /><Group type="103" groupAlignment="3" attributes="0"><Component id="BtnCancelar" alignment="3" min="-2" max="-2" attributes="0" /><Component id="BtnGuardar" alignment="3" min="-2" max="-2" attributes="0" /></Group><EmptySpace min="20" pref="20" max="20" attributes="0" /></Group></Group></DimensionLayout></Layout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="LblEquipo" alignment="3" min="-2" max="-2" attributes="0" />
+            <Component id="LblNombreEquipo" alignment="3" min="-2" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+          <Component id="LblNick" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="6" pref="6" max="6" attributes="0" />
+          <Component id="TxtNick" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="14" pref="14" max="14" attributes="0" />
+          <Component id="LblNombre" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="6" pref="6" max="6" attributes="0" />
+          <Component id="TxtNombre" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="14" pref="14" max="14" attributes="0" />
+          <Component id="LblRol" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="6" pref="6" max="6" attributes="0" />
+          <Component id="CmbRol" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="14" pref="14" max="14" attributes="0" />
+          <Component id="LblEdad" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="6" pref="6" max="6" attributes="0" />
+          <Component id="SpnEdad" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="14" pref="14" max="14" attributes="0" />
+          <Component id="SeparadorBotones" min="-2" max="-2" attributes="0" />
+          <EmptySpace min="12" pref="12" max="12" attributes="0" />
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="BtnCancelar" alignment="3" min="-2" max="-2" attributes="0" />
+            <Component id="BtnGuardar" alignment="3" min="-2" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="20" pref="20" max="20" attributes="0" />
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
   <SubComponents>
     <Component class="javax.swing.JLabel" name="LblEquipo">
       <Properties>
@@ -118,11 +153,17 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Cancelar" />
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnCancelarActionPerformed" />
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="BtnGuardar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Guardar" />
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnGuardarActionPerformed" />
+      </Events>
     </Component>
   </SubComponents>
 </Form>

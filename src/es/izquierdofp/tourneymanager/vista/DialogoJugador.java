@@ -1,15 +1,24 @@
 package es.izquierdofp.tourneymanager.vista;
 
+import es.izquierdofp.tourneymanager.datos.EquipoDAO;
+import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import es.izquierdofp.tourneymanager.datos.RolDAO;
 import es.izquierdofp.tourneymanager.modelo.Equipo;
 import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.modelo.Rol;
+import java.text.ParseException;
+import javax.swing.JFormattedTextField;
+import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
 
 public class DialogoJugador extends javax.swing.JDialog {
 
     private final boolean edicion;
     private final int idOriginal;
     private final int equipoId;
+    private final JugadorDAO jugadorDAO = new JugadorDAO();
+    private boolean guardado;
+    private Jugador jugadorGuardado;
 
     public DialogoJugador(java.awt.Frame parent, boolean modal) {
         this(parent, modal, null, null);
@@ -30,6 +39,11 @@ public class DialogoJugador extends javax.swing.JDialog {
         equipoId = equipo == null ? 0 : equipo.getId();
         initComponents();
         cargarRoles();
+        ((JSpinner.NumberEditor) SpnEdad.getEditor()).getTextField()
+                .setFocusLostBehavior(JFormattedTextField.PERSIST);
+        getRootPane().registerKeyboardAction(this::BtnCancelarActionPerformed,
+                javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0),
+                javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
         if (equipo != null) {
             LblNombreEquipo.setText(equipo.getNombre());
         }
@@ -46,6 +60,75 @@ public class DialogoJugador extends javax.swing.JDialog {
             }
         }
         setLocationRelativeTo(parent);
+    }
+
+    public boolean isGuardado() {
+        return guardado;
+    }
+
+    public Jugador getJugadorGuardado() {
+        return jugadorGuardado;
+    }
+
+    private int leerEdad() throws ParseException {
+        JFormattedTextField editor = ((JSpinner.NumberEditor) SpnEdad.getEditor()).getTextField();
+        String texto = editor.getText().trim();
+        if (!texto.matches("[0-9]+")) {
+            throw new ParseException("La edad debe ser un número entero entre 14 y 60 años.", 0);
+        }
+        int edad;
+        try {
+            edad = Integer.parseInt(texto);
+        } catch (NumberFormatException ex) {
+            throw new ParseException("La edad debe ser un número entero entre 14 y 60 años.", 0);
+        }
+        if (edad < 14 || edad > 60) {
+            throw new ParseException("La edad debe estar entre 14 y 60 años.", 0);
+        }
+        SpnEdad.commitEdit();
+        if (!(SpnEdad.getValue() instanceof Integer valor) || valor != edad) {
+            throw new ParseException("La edad debe ser un número entero entre 14 y 60 años.", 0);
+        }
+        return edad;
+    }
+
+    private Jugador crearJugadorValidado() throws ParseException {
+        if (equipoId <= 0 || new EquipoDAO().obtener(equipoId) == null) {
+            throw new IllegalArgumentException("Selecciona un equipo válido antes de gestionar sus jugadores.");
+        }
+        String nick = TxtNick.getText().trim();
+        String nombre = TxtNombre.getText().trim();
+        if (nick.isEmpty()) {
+            throw new IllegalArgumentException("Introduce el nick del jugador.");
+        }
+        if (nombre.isEmpty()) {
+            throw new IllegalArgumentException("Introduce el nombre del jugador.");
+        }
+        if (!(CmbRol.getSelectedItem() instanceof Rol rol)) {
+            throw new IllegalArgumentException("Selecciona un rol para el jugador.");
+        }
+        int edad = leerEdad();
+        for (Jugador existente : jugadorDAO.listar()) {
+            if ((!edicion || existente.getId() != idOriginal)
+                    && existente.getNick() != null
+                    && nick.equalsIgnoreCase(existente.getNick().trim())) {
+                throw new IllegalArgumentException("Ya existe un jugador con ese nick.");
+            }
+        }
+        int otrosJugadores = 0;
+        for (Jugador existente : jugadorDAO.listarPorEquipo(equipoId)) {
+            if (!edicion || existente.getId() != idOriginal) {
+                otrosJugadores++;
+            }
+        }
+        if (otrosJugadores >= 7) {
+            throw new IllegalArgumentException("El equipo ya tiene el máximo de siete jugadores.");
+        }
+        return new Jugador(idOriginal, equipoId, rol.getId(), nick, nombre, edad);
+    }
+
+    private void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Gestión de jugadores", JOptionPane.ERROR_MESSAGE);
     }
 
     private void cargarRoles() {
@@ -101,7 +184,9 @@ public class DialogoJugador extends javax.swing.JDialog {
         SpnEdad.setModel(new javax.swing.SpinnerNumberModel(18, 14, 60, 1));
         SpnEdad.setEditor(new javax.swing.JSpinner.NumberEditor(SpnEdad, "0"));
         BtnCancelar.setText("Cancelar");
+        BtnCancelar.addActionListener(this::BtnCancelarActionPerformed);
         BtnGuardar.setText("Guardar");
+        BtnGuardar.addActionListener(this::BtnGuardarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -166,6 +251,36 @@ public class DialogoJugador extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BtnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGuardarActionPerformed
+        try {
+            Jugador nuevo = crearJugadorValidado();
+            if (edicion) {
+                if (!jugadorDAO.actualizar(nuevo)) {
+                    mostrarError("No se pudo actualizar el jugador. Comprueba los datos e inténtalo de nuevo.");
+                    return;
+                }
+            } else {
+                int id = jugadorDAO.insertar(nuevo);
+                if (id <= 0) {
+                    mostrarError("No se pudo guardar el jugador. Comprueba los datos e inténtalo de nuevo.");
+                    return;
+                }
+                nuevo.setId(id);
+            }
+            jugadorGuardado = nuevo;
+            guardado = true;
+            dispose();
+        } catch (ParseException | IllegalArgumentException ex) {
+            mostrarError(ex.getMessage());
+        } catch (RuntimeException ex) {
+            mostrarError("No se pudo guardar el jugador. Comprueba la conexión e inténtalo de nuevo.");
+        }
+    }//GEN-LAST:event_BtnGuardarActionPerformed
+
+    private void BtnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCancelarActionPerformed
+        dispose();
+    }//GEN-LAST:event_BtnCancelarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel LblEquipo;
