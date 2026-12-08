@@ -12,25 +12,159 @@ public class DialogoCatalogos extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        PanelJuegos = new javax.swing.JPanel();
+        LblJuegos = new javax.swing.JLabel();
+        ScrollJuegos = new javax.swing.JScrollPane();
+        ListaJuegos = new javax.swing.JList<>();
+        BtnAnadirJuego = new javax.swing.JButton();
+        BtnRenombrarJuego = new javax.swing.JButton();
+        BtnEliminarJuego = new javax.swing.JButton();
+        PanelRoles = new javax.swing.JPanel();
+        LblRoles = new javax.swing.JLabel();
+        ScrollRoles = new javax.swing.JScrollPane();
+        ListaRoles = new javax.swing.JList<>();
+        BtnAnadirRol = new javax.swing.JButton();
+        BtnRenombrarRol = new javax.swing.JButton();
+        BtnEliminarRol = new javax.swing.JButton();
+
+        SeparadorBotones = new javax.swing.JSeparator();
+        BtnCerrar = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Gestión de catálogos");
         setModal(true);
         setResizable(false);
 
+        LblJuegos.setText("Juegos");
+        LblJuegos.setLabelFor(ListaJuegos);
+        ListaJuegos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        ListaJuegos.setVisibleRowCount(8);
+        ScrollJuegos.setViewportView(ListaJuegos);
+        BtnAnadirJuego.setText("Añadir");
+        BtnRenombrarJuego.setText("Renombrar");
+        BtnEliminarJuego.setText("Eliminar");
+
+        javax.swing.GroupLayout layoutJuegos = new javax.swing.GroupLayout(PanelJuegos);
+        PanelJuegos.setLayout(layoutJuegos);
+        layoutJuegos.setHorizontalGroup(
+            layoutJuegos.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layoutJuegos.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(layoutJuegos.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(LblJuegos)
+                    .addComponent(ScrollJuegos, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                    .addComponent(BtnAnadirJuego, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                    .addComponent(BtnRenombrarJuego, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                    .addComponent(BtnEliminarJuego, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE))
+                .addGap(10, 10, 10))
+        );
+        layoutJuegos.setVerticalGroup(
+            layoutJuegos.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layoutJuegos.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(LblJuegos)
+                .addGap(8, 8, 8)
+                .addComponent(ScrollJuegos, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(BtnAnadirJuego)
+                .addGap(6, 6, 6)
+                .addComponent(BtnRenombrarJuego)
+                .addGap(6, 6, 6)
+                .addComponent(BtnEliminarJuego)
+                .addGap(10, 10, 10))
+        );
+        LblRoles.setText("Roles");
+        LblRoles.setLabelFor(ListaRoles);
+        ListaRoles.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        ListaRoles.setVisibleRowCount(8);
+        ScrollRoles.setViewportView(ListaRoles);
+        BtnAnadirRol.setText("Añadir");
+        BtnRenombrarRol.setText("Renombrar");
+        BtnEliminarRol.setText("Eliminar");
+
+        javax.swing.GroupLayout layoutRoles = new javax.swing.GroupLayout(PanelRoles);
+        PanelRoles.setLayout(layoutRoles);
+        layoutRoles.setHorizontalGroup(
+            layoutRoles.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layoutRoles.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(layoutRoles.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(LblRoles)
+                    .addComponent(ScrollRoles, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                    .addComponent(BtnAnadirRol, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                    .addComponent(BtnRenombrarRol, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                    .addComponent(BtnEliminarRol, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE))
+                .addGap(10, 10, 10))
+        );
+        layoutRoles.setVerticalGroup(
+            layoutRoles.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layoutRoles.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(LblRoles)
+                .addGap(8, 8, 8)
+                .addComponent(ScrollRoles, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(BtnAnadirRol)
+                .addGap(6, 6, 6)
+                .addComponent(BtnRenombrarRol)
+                .addGap(6, 6, 6)
+                .addComponent(BtnEliminarRol)
+                .addGap(10, 10, 10))
+        );
+
+        BtnCerrar.setText("Cerrar");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(PanelJuegos, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                        .addGap(16, 16, 16)
+                        .addComponent(PanelRoles, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE))
+                    .addComponent(SeparadorBotones)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(BtnCerrar)))
+                .addGap(16, 16, 16))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PanelJuegos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PanelRoles, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(16, 16, 16)
+                .addComponent(SeparadorBotones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(BtnCerrar)
+                .addGap(16, 16, 16))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel PanelJuegos;
+    private javax.swing.JLabel LblJuegos;
+    private javax.swing.JScrollPane ScrollJuegos;
+    private javax.swing.JList<es.izquierdofp.tourneymanager.modelo.Juego> ListaJuegos;
+    private javax.swing.JButton BtnAnadirJuego;
+    private javax.swing.JButton BtnRenombrarJuego;
+    private javax.swing.JButton BtnEliminarJuego;
+    private javax.swing.JPanel PanelRoles;
+    private javax.swing.JLabel LblRoles;
+    private javax.swing.JScrollPane ScrollRoles;
+    private javax.swing.JList<es.izquierdofp.tourneymanager.modelo.Rol> ListaRoles;
+    private javax.swing.JButton BtnAnadirRol;
+    private javax.swing.JButton BtnRenombrarRol;
+    private javax.swing.JButton BtnEliminarRol;
+
+    private javax.swing.JSeparator SeparadorBotones;
+    private javax.swing.JButton BtnCerrar;
     // End of variables declaration//GEN-END:variables
 }
