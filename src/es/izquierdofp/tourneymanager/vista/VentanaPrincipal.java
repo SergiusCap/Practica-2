@@ -46,7 +46,7 @@ import javax.swing.table.TableModel;
  * @author roter
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     private final EquipoDAO daoEquipos = new EquipoDAO();
@@ -77,12 +77,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         modeloJugadores = new JugadoresTableModel(new ArrayList<>());
         modeloTorneos = new TorneosTableModel(daoTorneos.listar());
         modeloInscripciones = new InscripcionesTableModel(daoInscripciones.listar());
-
+        
         TablaEquipos.setModel(modeloEquipos);
         TablaJugadores.setModel(modeloJugadores);
         TablaTorneos.setModel(modeloTorneos);
         TablaInscripciones.setModel(modeloInscripciones);
-
+        TorneoRenderer torneo = new TorneoRenderer(3);
+        for (int i = 0; i < TablaTorneos.getColumnCount(); i++) {
+            TablaTorneos.getColumnModel().getColumn(i).setCellRenderer(torneo);
+        }
+        PosicionRenderer posicion = new PosicionRenderer(3);
+        for (int i = 0; i < TablaInscripciones.getColumnCount(); i++) {
+            TablaInscripciones.getColumnModel().getColumn(i).setCellRenderer(posicion);
+        }
         TablaEquipos.getSelectionModel().addListSelectionListener(evento -> {
             if (!evento.getValueIsAdjusting()) {
                 cargarJugadoresDelEquipoSeleccionado();
@@ -95,6 +102,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             }
         });
         actualizarBotonesJugadores();
+        RelojLabel reloj = new RelojLabel();
+        PanelEstadisticas.add(reloj);
     }
 
     private void actualizarBotonesJugadores() {
@@ -367,10 +376,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private JTable obtenerTablaActiva() {
         return switch (jTabbedPane1.getSelectedIndex()) {
-            case 0 -> TablaEquipos;
-            case 1 -> TablaTorneos;
-            case 2 -> TablaInscripciones;
-            default -> throw new IllegalStateException("No hay ninguna pestaña seleccionada.");
+            case 0 ->
+                TablaEquipos;
+            case 1 ->
+                TablaTorneos;
+            case 2 ->
+                TablaInscripciones;
+            default ->
+                throw new IllegalStateException("No hay ninguna pestaña seleccionada.");
         };
     }
 
@@ -734,6 +747,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
 
     private void TxtBuscarEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtBuscarEquiposActionPerformed
         // TODO add your handling code here:
