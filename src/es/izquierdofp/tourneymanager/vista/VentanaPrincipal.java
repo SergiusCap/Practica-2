@@ -530,6 +530,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         MenuVer = new javax.swing.JMenu();
         ItemTemaClaro = new javax.swing.JMenuItem();
         ItemTemaOscuro = new javax.swing.JMenuItem();
+        ItemClasificacion = new javax.swing.JMenuItem();
         MenuAyuda = new javax.swing.JMenu();
         ItemAcercaDe = new javax.swing.JMenuItem();
 
@@ -733,6 +734,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ItemTemaOscuro.addActionListener(this::ItemTemaOscuroActionPerformed);
         MenuVer.add(ItemTemaOscuro);
 
+        ItemClasificacion.setText("Clasificación");
+        ItemClasificacion.addActionListener(this::ItemClasificacionActionPerformed);
+        MenuVer.add(ItemClasificacion);
+
         BarraMenu.add(MenuVer);
 
         MenuAyuda.setText("Ayuda");
@@ -850,6 +855,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         eliminarRegistro(TablaJugadores);
     }//GEN-LAST:event_BtnQuitarJugadorActionPerformed
 
+    private void ItemClasificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemClasificacionActionPerformed
+        DialogoClasificacion clasificacion = new DialogoClasificacion(this);
+    clasificacion.setVisible(true);
+    }//GEN-LAST:event_ItemClasificacionActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -872,6 +882,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel Inscripciones;
     private javax.swing.JMenuItem ItemAcercaDe;
     private javax.swing.JMenuItem ItemCatalogos;
+    private javax.swing.JMenuItem ItemClasificacion;
     private javax.swing.JMenuItem ItemEditar;
     private javax.swing.JMenuItem ItemEliminar;
     private javax.swing.JMenuItem ItemExportarCSV;
