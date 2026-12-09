@@ -121,5 +121,6 @@ public int contar() {
         t.setPremio(r.getDouble("premio"));
         t.setOnline(r.getBoolean("online"));
         return t;
+        
     }
 }

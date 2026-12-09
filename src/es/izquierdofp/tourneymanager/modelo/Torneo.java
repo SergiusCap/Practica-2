@@ -87,7 +87,7 @@ public class Torneo {
 
     @Override
     public String toString() {
-        return "Torneo{" + "id=" + id + ", nombre=" + nombre + ", juegoId=" + juegoId + ", fecha=" + fecha + ", premio=" + premio + ", online=" + online + '}';
+        return nombre;
     }
     
 }
